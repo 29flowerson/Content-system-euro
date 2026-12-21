@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html>
+<head><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
+var C={"plate":["#gl","#refl",".glow",".floorshade"],"off":["#gl","#refl",".glow",".floorshade"]};window.__labMode=m;
+if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'&&!C.opaque?['html','body','#stage','#frame'].concat(C.clear||[]).join(',')+'{background:transparent!important}':'');document.head.appendChild(st);
+function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
+function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
+  [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
+  (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
+ else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
+document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'&&C.under){var P=document.querySelector(C.under[0]),E=document.querySelector(C.under[1]);if(P&&E){var sync=function(){var s=P.style;if(s.visibility==='hidden'){E.style.clipPath='none';E.style.visibility='visible';return;}var cp=s.clipPath||'';var mm=cp.match(/polygon((.*))/);if(!mm){E.style.visibility='hidden';return;}E.style.visibility='visible';var W=E.clientWidth,H=E.clientHeight;var d='M0 0H'+W+'V'+H+'H0Z M'+mm[1].split(',').map(function(q){return q.trim().replace(/px/g,'');}).join(' L')+' Z';E.style.clipPath='path(evenodd, "'+d+'")';};new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['style']});sync();}}
+ if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
+  var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
+var B=null;try{B=parent.__labBlobs||null}catch(e){}
+var fix=function(u){if(LAYER&&typeof u==='string'&&/\.mp4($|[?#])/.test(u))return new URL('../../blank.mp4',location.href).href;if(typeof u!=='string'||!/\.mp4($|[?#])/.test(u)||/\.(half|m)\.mp4/.test(u)||/^blob:/.test(u))return u;var t=u.replace(/\.mp4/,tier+'.mp4');if(B){var abs=new URL(t,location.href).href;if(B[abs])return B[abs];}return t};
+var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(u){d.set.call(this,fix(u))},configurable:true});
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&(this.tagName==='VIDEO'||this.tagName==='SOURCE'))v=fix(v);return sa.call(this,n,v)};
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='VIDEO'||n.tagName==='SOURCE'){var a=n.getAttribute('src');if(a&&fix(a)!==a)sa.call(n,'src',fix(a));}})})}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><script>(function(){var h=location.hash.slice(1);if(h){try{history.replaceState(null,'',location.pathname+'?'+h)}catch(e){}}})();</script><script>(function runtimeV2(resolveFn, data) {
+  const params = new URLSearchParams(location.search);
+  const state = resolveFn(params, data);
+  const short = state.short, long = state.long, safe = state.safe;
+  const root = document.documentElement;
+  root.lang = state.lang;
+  root.dir = state.dir;
+  root.dataset.format = state.format;
+  root.dataset.orientation = state.orientation;
+  root.dataset.kind = state.kind;
+  root.dataset.stage = state.stage;
+  root.dataset.lang = state.lang;
+  const vars = {
+    '--w': state.width + 'px',
+    '--h': state.height + 'px',
+    '--s': short / 100 + 'px',
+    '--l': long / 100 + 'px',
+    '--safe-top': safe.top + 'px',
+    '--safe-bottom': safe.bottom + 'px',
+    '--safe-left': safe.left + 'px',
+    '--safe-right': safe.right + 'px',
+  };
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  // The page runs in an opaque sandbox origin: a picture or clip loaded without CORS taints any canvas or WebGL that
+  // reads it (empty 3D, green keying). Everything the creative makes in code asks for CORS; the server allows it.
+  const NativeImage = window.Image;
+  if (typeof NativeImage === 'function') {
+    window.Image = function Image(w, h) { const img = new NativeImage(w, h); img.crossOrigin = 'anonymous'; return img; };
+    window.Image.prototype = NativeImage.prototype;
+  }
+  if (typeof Document !== 'undefined' && Document.prototype?.createElement) {
+    const createElement = Document.prototype.createElement;
+    Document.prototype.createElement = function (name, options) {
+      const el = createElement.call(this, name, options);
+      if (/^(img|video|audio)$/i.test(String(name))) el.crossOrigin = 'anonymous';
+      return el;
+    };
+  }
+  // Pixel density for WebGL and canvas: ?pr= when Forma asks; otherwise 2 on a real GPU (smooth edges), 1 on the
+  // software renderer of headless review (four times fewer pixels), and never past 4096 px on the long side.
+  let pixelRatio = null;
+  const findPixelRatio = () => {
+    const asked = Number(params.get('pr'));
+    let pr = asked > 0 ? asked : 2;
+    if (!(asked > 0)) {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+        if (!gl || /swiftshader|llvmpipe|software/i.test(name)) pr = 1;
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch { pr = 1; }
+    }
+    return Math.max(1, Math.min(pr, 4096 / Math.max(state.width, state.height)));
+  };
+  const setups = [];
+  const pendingScreens = [];
+  // ---- screens in clips: FORMA.screen(video, ui, {offset}) ----
+  // Normal: the clip baked with this interface for this language plays instead (assets/screens/<rev>.json lists them).
+  // No bake: the interface is pinned live to the track (<clip>.track.json), without occlusion, and the console says so.
+  // ?bake=<clip>: Forma's bake renders only that interface, flat, frame by frame (FORMA._bakeFrame). ?bake=list lists them.
+  // ?debug=track: the track's corners are drawn over the clip.
+  const bakeParam = params.get('bake'), debugTrack = params.get('debug') === 'track';
+  const clipKey = src => String(src || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/^.*\/p\/[^/]+\//, '');
+  const revName = (String(location.pathname || '').split('/').pop() || '').replace(/\.html$/, '');
+  let manifest = null;
+  const loadManifest = () => manifest || (manifest = fetch('assets/screens/' + encodeURIComponent(revName) + '.json', {cache: 'no-store'})
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const screens = [];
+  const screenOf = new Map();   // video → screen
+  // Maps a point in a picture's own pixels to CSS px in its offsetParent, honouring object-fit and object-position.
+  const mapper = (el, nw, nh) => {
+    const bw = el.clientWidth, bh = el.clientHeight, cs = getComputedStyle(el), fit = cs.objectFit;
+    let sx = bw / nw, sy = bh / nh;
+    if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+    else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+    else if (fit === 'none') sx = sy = 1;
+    const pos = cs.objectPosition.split(' ');
+    const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+    const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+    return ([x, y]) => [el.offsetLeft + ox + x * sx, el.offsetTop + oy + y * sy];
+  };
+  const quadAt = (track, t) => {
+    const f = track.frames, x = Math.max(0, Math.min(f.length - 1, t * track.source.fps)), i = Math.floor(x), j = Math.min(f.length - 1, i + 1), k = x - i;
+    const a = f[i], b = f[j];
+    if (!a.q && !b.q) return null;
+    if (!a.q || !b.q) { const c = a.q ? a : b; return {q: c.q, v: c.v}; }
+    return {q: a.q.map((p, n) => [p[0] + (b.q[n][0] - p[0]) * k, p[1] + (b.q[n][1] - p[1]) * k]), v: a.v + (b.v - a.v) * k};
+  };
+  const drawScreen = (sc, clipTime) => {
+    if (!sc.track) return;
+    const at = quadAt(sc.track, clipTime);
+    const map = mapper(sc.video, sc.track.source.width, sc.track.source.height);
+    if (sc.mode === 'live') {
+      if (!at || at.v <= 0.01) { sc.ui.style.opacity = '0'; }
+      else {
+        const [tl, tr, br, bl] = at.q.map(map);
+        window.FORMA.pin(sc.ui, {tl, tr, br, bl});
+        sc.ui.style.opacity = String(at.v);
+      }
+    }
+    if (sc.overlay) {
+      const poly = sc.overlay.firstChild;
+      poly.setAttribute('points', at ? at.q.map(map).map(p => p.join(',')).join(' ') : '');
+      poly.setAttribute('stroke', at && at.v > 0.5 ? '#ff00d4' : '#ffb000');
+    }
+  };
+  window.FORMA = {
+    ...state,
+    get pixelRatio() { if (pixelRatio === null) pixelRatio = findPixelRatio(); return pixelRatio; },
+    get screens() { return screens.map(sc => ({clip: sc.clip, size: sc.size, offset: sc.offset, mode: sc.mode, surface: sc.surface})); },
+    // Puts an interface on the green screen inside a clip. Call it in FORMA.setup with the <video> and the element
+    // that holds the interface (data-forma-screen, data-size="1440x900": the screen's own pixels). offset: when the
+    // clip starts on the timeline, as in FORMA.syncVideo. Keep calling FORMA.syncVideo(video, t, offset) every frame.
+    // surface: 'screen' (a display: lit, the clear parts dark) or 'print' (paper, a sign, packaging, an imprint: the
+    // clear parts take the material around it and the interface lands as ink).
+    screen(video, ui, {offset = 0, surface = 'screen'} = {}) {
+      if (!video || !ui) { console.error('FORMA.screen: needs the <video> and the interface element'); return Promise.resolve(null); }
+      const clip = clipKey(video.getAttribute('src') || video.currentSrc);
+      const [w, h] = String(ui.dataset.size || '1280x800').split('x').map(Number);
+      const sc = {video, ui, clip, offset: Number(offset) || 0, size: [w > 0 ? w : 1280, h > 0 ? h : 800], surface: surface === 'print' ? 'print' : 'screen', mode: 'pending', track: null, overlay: null};
+      screens.push(sc);
+      screenOf.set(video, sc);
+      ui.dataset.formaScreen = ui.dataset.formaScreen || clip;
+      if (bakeParam) {
+        sc.mode = 'bake';
+        if (bakeParam === clip) {
+          ui.setAttribute('data-forma-baking', '');
+          document.documentElement.classList.add('forma-bake');
+          const css = document.createElement('style');
+          css.textContent = 'html.forma-bake,html.forma-bake body{background:transparent!important}html.forma-bake body *{visibility:hidden!important;animation-play-state:paused!important}'
+            + 'html.forma-bake [data-forma-baking],html.forma-bake [data-forma-baking] *{visibility:visible!important}'
+            // a parent that fades, moves or clips the interface on the timeline must not do it to the flat bake
+            + 'html.forma-bake body *:has([data-forma-baking]){opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;mask:none!important;contain:none!important;will-change:auto!important;perspective:none!important;backdrop-filter:none!important}'
+            + 'html.forma-bake [data-forma-baking]{position:fixed!important;left:0!important;top:0!important;width:' + sc.size[0] + 'px!important;height:' + sc.size[1] + 'px!important;transform:none!important;opacity:1!important;display:block!important;margin:0!important;z-index:2147483647!important}';
+          document.head.append(css);
+        }
+        return Promise.resolve(sc);
+      }
+      const ready = (async () => {
+        const list = await loadManifest();
+        const baked = list?.clips?.[clip]?.[state.lang];
+        if (baked) {
+          sc.mode = 'baked';
+          ui.style.display = 'none';
+          video.crossOrigin = 'anonymous';
+          video.src = baked;
+          video.load();
+          await new Promise(r => { if (video.readyState >= 1) r(); else { video.addEventListener('loadedmetadata', r, {once: true}); video.addEventListener('error', r, {once: true}); setTimeout(r, 20000); } });
+        }
+        if (sc.mode !== 'baked' || debugTrack) {
+          try {
+            const r = await fetch(clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json', {cache: 'no-store'});
+            if (r.ok) sc.track = await r.json();
+          } catch {}
+        }
+        if (sc.mode !== 'baked') {
+          if (sc.track?.found) {
+            sc.mode = 'live';
+            const box = video.offsetParent || document.body;
+            if (ui.parentElement !== box) box.append(ui);
+            ui.style.width = sc.size[0] + 'px'; ui.style.height = sc.size[1] + 'px';
+            ui.style.zIndex = ui.style.zIndex || '1';
+            console.warn('FORMA.screen: no baked clip for ' + clip + ' (' + state.lang + '): the interface is pinned live, without occlusion.');
+          } else {
+            sc.mode = 'missing';
+            ui.style.display = 'none';
+            console.error('FORMA.screen: ' + clip + ' has no screen track (' + clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json). Track it with the track_screen tool.');
+          }
+        }
+        if (debugTrack && sc.track) {
+          const box = video.offsetParent || document.body;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('style', 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483646;overflow:visible');
+          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          poly.setAttribute('fill', 'none'); poly.setAttribute('stroke-width', '3');
+          svg.append(poly);
+          box.append(svg);
+          sc.overlay = svg;
+        }
+        return sc;
+      })();
+      pendingScreens.push(ready);
+      return ready;
+    },
+    // The bake: one flat frame of the interface at clip time tau (renderFrame at offset + tau).
+    _bakeFrame(tau) {
+      const sc = screens.find(x => x.clip === bakeParam);
+      window.FORMA.playing = false;
+      try { window.renderFrame?.((sc?.offset || 0) + tau); } catch (e) { console.error(e); }
+      return Boolean(sc);
+    },
+    _screensReady: () => Promise.all(pendingScreens),
+    playing: false,
+    setup(fn) { setups.push(fn); },
+    _setups: setups,
+    fit(el, {max = short * .2, min = short * .03, step = 1} = {}) {
+      if (!el) return 0;
+      const fits = () => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1;
+      let lo = min, hi = max, best = min;
+      el.style.fontSize = hi + 'px';
+      if (fits()) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + 'px';
+        if (fits()) { best = mid; lo = mid; } else hi = mid;
+      }
+      el.style.fontSize = best + 'px';
+      return best;
+    },
+    fitGroup(elements, {max = short * .2, min = short * .03, step = 1} = {}) {
+      const list = Array.from(elements || []).filter(Boolean);
+      if (!list.length) return 0;
+      const fitsAll = size => {
+        for (const el of list) el.style.fontSize = size + 'px';
+        return list.every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+      };
+      let lo = min, hi = max, best = min;
+      if (fitsAll(hi)) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        if (fitsAll(mid)) { best = mid; lo = mid; } else hi = mid;
+      }
+      for (const el of list) el.style.fontSize = best + 'px';
+      return best;
+    },
+    // Splits an element's text into spans for letter or word animation: {letters, words}. Letters are whole graphemes
+    // (Intl.Segmenter: an umlaut, an accent, an emoji with its marks stay one letter); each word is an unbreakable inline-block, so a
+    // line never breaks inside a word. Scripts whose letters join or combine (Arabic, Hebrew, Indic, Thai) are split
+    // by words only: letters then are the words. Runs once per element (a second call returns the same spans).
+    // Hide letters not yet shown with opacity: accents and umlauts reach above the line, past a parent's overflow clip.
+    letters(el) {
+      if (!el) return {letters: [], words: []};
+      if (el._formaLetters) return el._formaLetters;
+      const text = el.textContent || '';
+      const joined = /[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text);
+      let seg = null;
+      try { seg = new Intl.Segmenter(state.lang || undefined, {granularity: 'grapheme'}); } catch { try { seg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); } catch {} }
+      const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : Array.from(s);
+      const letters = [], words = [];
+      el.textContent = '';
+      for (const part of text.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { el.append(document.createTextNode(part)); continue; }
+        const word = document.createElement('span');
+        word.className = 'forma-word';
+        word.style.cssText = 'display:inline-block;white-space:nowrap';
+        if (joined) { word.textContent = part; letters.push(word); }
+        else for (const g of graphemes(part)) {
+          const l = document.createElement('span');
+          l.className = 'forma-letter';
+          l.style.display = 'inline-block';
+          l.textContent = g;
+          word.append(l);
+          letters.push(l);
+        }
+        el.append(word);
+        words.push(word);
+      }
+      el.setAttribute('aria-label', text.trim());
+      return (el._formaLetters = {letters, words});
+    },
+    syncVideo(video, t, offset = 0) {
+      if (!video) return;
+      video.muted = true; video.playsInline = true;
+      const end = (video.duration || Infinity) - .05;
+      const target = Math.max(0, Math.min(end, t - offset));
+      // Past its end a clip holds its last frame. play() on an ended clip restarts it from 0, the next frame seeks it
+      // back to the end, and a scene longer than its clip flickers between the two (round 9). Paused there too.
+      if (window.FORMA.playing && t >= offset && t - offset < end) {
+        // Lab polish (like the KITE engine on concepts.toggle.studio): a clip plays by itself. Its speed is measured over the
+        // first frames of a scene and then fixed for the whole scene; a held frame pauses at once; a seek happens only on a
+        // real jump (a scene start, replay or switch). Nothing nudges the clip frame by frame, so nothing can shake.
+        const st = video._lab || (video._lab = {now: null, target: null, rate: 0, lock: 0, n: 0, held: false});
+        const now = performance.now() / 1000, dt = st.now === null ? 1 : now - st.now;
+        if (dt > .3) { st.n = 0; st.lock = 0; st.rate = 0; st.held = false; st.now = now; st.target = target; }
+        else if (dt > .008) {
+          const r = (target - st.target) / dt;
+          if (Math.abs(r) > 6) { st.n = 0; st.lock = 0; st.held = false; }                    // a jump: new scene
+          else { st.held = Math.abs(r) < .01; if (!st.held) { st.rate = st.n ? st.rate + (r - st.rate) * .4 : r; st.n++; } }
+          st.now = now; st.target = target;
+        }
+        const drift = target - video.currentTime;
+        if (st.held || video.readyState < 2 || st.n < 1) {
+          st.lock = 0;
+          if (!video.paused) video.pause();
+          if (Math.abs(drift) > .04 && !video.seeking) video.currentTime = target;   // never re-seek a clip still seeking/loading
+        } else {
+          // first 8 frames of a scene: play at the running estimate (and keep the frame exact); then fix the speed
+          const clampR = r => Math.max(.0625, Math.min(4, r));
+          if (!st.lock && st.n >= 8) st.lock = clampR(Math.round(st.rate * 50) / 50);
+          const rate = st.lock || clampR(st.rate);
+          if (Math.abs(drift) > (st.lock ? .35 : .06) && !video.seeking) video.currentTime = target;
+          if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
+          if (video.paused) video.play().catch(() => {});
+        }
+      } else {
+        // Paused (seeking, frame-by-frame review and export): every frame asks for its own moment of the clip.
+        // A coarser threshold skips every other video frame at 30 fps and makes exported clips stutter.
+        if (!video.paused) video.pause();
+        if (Math.abs(video.currentTime - target) > (window.FORMA.playing ? .04 : .001) && !(window.FORMA.playing && video.seeking)) video.currentTime = target;
+      }
+      const sc = screenOf.get(video);
+      if (sc && (sc.mode === 'live' || sc.overlay)) drawScreen(sc, target);
+    },
+    // Pins an element to four points, e.g. the corners of a screen in a picture, with a perspective transform.
+    // The element is absolutely positioned at left:0; top:0 of the same container the points are measured in (CSS px).
+    // quad: {tl:[x,y], tr:[x,y], br:[x,y], bl:[x,y]}. Call it again whenever the points move (it is cheap).
+    pin(el, quad) {
+      if (!el || !quad) return;
+      const w = el.offsetWidth || 1, h = el.offsetHeight || 1;
+      const adj = m => [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];
+      const mul = (a, b) => { const c = [0,0,0,0,0,0,0,0,0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) c[3*i+j] += a[3*i+k] * b[3*k+j]; return c; };
+      const mulv = (m, v) => [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+      const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mulv(adj(m), [p[3][0], p[3][1], 1]); return mul(m, [v[0],0,0, 0,v[1],0, 0,0,v[2]]); };
+      const t = mul(basis([quad.tl, quad.tr, quad.bl, quad.br]), adj(basis([[0,0], [w,0], [0,h], [w,h]])));
+      const n = t.map(x => x / t[8]);
+      el.style.position = 'absolute'; el.style.left = '0px'; el.style.top = '0px';
+      el.style.transformOrigin = '0 0';
+      el.style.transform = 'matrix3d(' + [n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, n[8]].join(',') + ')';
+    },
+    // Finds the four corners of a flat key-coloured surface (pure green by default) in a loaded <img> — a screen,
+    // a sign or a sheet the image model was asked to leave in #00FF00 — and returns them as a quad in the CSS px
+    // of the img's offsetParent, ready for FORMA.pin. Honours object-fit (cover, contain, fill) and object-position.
+    // Returns null when no such surface is found. Call it inside FORMA.setup, after the layout of the format is set.
+    findSurface(img, {grow = 1.5} = {}) {
+      if (!img || !img.naturalWidth) return null;
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const k = Math.min(1, 900 / Math.max(nw, nh));
+      const cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k));
+      let d;
+      try {
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, cw, ch);
+        d = x.getImageData(0, 0, cw, ch).data;
+      } catch (e) { console.error('FORMA.findSurface: cannot read the image', e); return null; }
+      let tl = null, tr = null, br = null, bl = null, count = 0;
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        const i = (y * cw + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+        if (g < 120 || g - Math.max(r, b) < 70) continue;
+        count++;
+        if (!tl || x + y < tl[0] + tl[1]) tl = [x, y];
+        if (!br || x + y > br[0] + br[1]) br = [x, y];
+        if (!tr || x - y > tr[0] - tr[1]) tr = [x, y];
+        if (!bl || x - y < bl[0] - bl[1]) bl = [x, y];
+      }
+      if (count < cw * ch * 0.002) return null;
+      const bw = img.clientWidth, bh = img.clientHeight;
+      const fit = getComputedStyle(img).objectFit;
+      let sx = bw / nw, sy = bh / nh;
+      if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+      else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+      const pos = getComputedStyle(img).objectPosition.split(' ');
+      const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+      const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+      const map = p => [img.offsetLeft + ox + (p[0] + 0.5) / k * sx, img.offsetTop + oy + (p[1] + 0.5) / k * sy];
+      const q = {tl: map(tl), tr: map(tr), br: map(br), bl: map(bl)};
+      const cx = (q.tl[0] + q.tr[0] + q.br[0] + q.bl[0]) / 4, cy = (q.tl[1] + q.tr[1] + q.br[1] + q.bl[1]) / 4;
+      for (const key of ['tl', 'tr', 'br', 'bl']) {
+        const [px, py] = q[key], len = Math.hypot(px - cx, py - cy) || 1;
+        q[key] = [px + (px - cx) / len * grow, py + (py - cy) / len * grow];
+      }
+      return q;
+    },
+    random(seed = 1) {
+      let s = seed >>> 0 || 1;
+      return () => ((s = Math.imul(s ^ s >>> 15, 1 | s), s ^= s + Math.imul(s ^ s >>> 7, 61 | s), (s ^ s >>> 14) >>> 0) / 4294967296);
+    },
+  };
+})(function resolveRuntime(params, data = {}) {
+  const q = typeof params === 'string'
+    ? new URLSearchParams(params)
+    : params && typeof params.get === 'function'
+      ? params
+      : {get: k => (params && Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : null)};
+
+  const fallbackFormats = {
+    '1x1':   {id:'1x1',   label:'1:1',    name:'Post',            w:1080, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '4x5':   {id:'4x5',   label:'4:5',    name:'Feed',            w:1080, h:1350, safe:{top:.05,  bottom:.06,  left:.05, right:.05}},
+    '9x16':  {id:'9x16',  label:'9:16',   name:'Reels / Stories', w:1080, h:1920, safe:{top:.13,  bottom:.20,  left:.06, right:.12}},
+    '16x9':  {id:'16x9',  label:'16:9',   name:'Pre-roll / YouTube', w:1920, h:1080, safe:{top:.06, bottom:.10, left:.05, right:.05}},
+    '5x4':   {id:'5x4',   label:'5:4',    name:'Landscape post',  w:1350, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '191x1': {id:'191x1', label:'1.91:1', name:'Link / Display',  w:1200, h:628,  safe:{top:.06,  bottom:.06,  left:.04, right:.04}},
+  };
+
+  const rawFormats = Array.isArray(data.formats) && data.formats.length ? data.formats : [fallbackFormats['1x1']];
+  const list = rawFormats.map(f => (typeof f === 'string' ? fallbackFormats[f] || fallbackFormats['1x1'] : f));
+  const reqF = q.get('f');
+  const fmt = list.find(f => f.id === reqF) || list[0];
+  const short = Math.min(fmt.w, fmt.h), long = Math.max(fmt.w, fmt.h);
+  const ratio = fmt.w / fmt.h;
+  const orientation = ratio > 1.05 ? 'landscape' : ratio < .95 ? 'portrait' : 'square';
+  const safe = {
+    top: Math.round(fmt.safe.top * fmt.h),
+    bottom: Math.round(fmt.safe.bottom * fmt.h),
+    left: Math.round(fmt.safe.left * fmt.w),
+    right: Math.round(fmt.safe.right * fmt.w),
+  };
+
+  const sc = data.scenario || null;
+  const stage = data.stage || 'final';
+  const kind = data.kind || sc?.kind || 'multi';
+
+  const rawLangs = Array.isArray(data.langs) && data.langs.length
+    ? data.langs
+    : Array.isArray(sc?.languages) && sc.languages.length
+      ? sc.languages
+      : ['en'];
+  const langs = rawLangs.map(l => (typeof l === 'string' ? l : l.code));
+  const reqL = q.get('l');
+  const lang = langs.includes(reqL) ? reqL : langs[0];
+  const dir = /^(ar|he|fa|ur)(-|$)/i.test(lang) ? 'rtl' : 'ltr';
+
+  const rawLines = sc?.lines || {};
+  const neverHide = {hook: true, offer: true, cta: true};
+  const isHidden = key => {
+    const ln = rawLines[key];
+    if (!ln) return true;
+    if (neverHide[ln.role]) return false;
+    return Array.isArray(ln.hideIn) && ln.hideIn.includes(fmt.id);
+  };
+
+  const copy = {};
+  const lines = {};
+  for (const [key, ln] of Object.entries(rawLines)) {
+    lines[key] = {role: ln.role, scene: ln.scene};
+    if (!isHidden(key)) {
+      copy[key] = ln.text?.[lang] ?? ln.text?.[langs[0]] ?? '';
+    }
+  }
+
+  const scenes = (sc?.scenes || []).map(s => ({
+    id: s.id,
+    beat: s.beat,
+    lines: (s.lines || []).filter(k => !isHidden(k)),
+  }));
+
+  let scene = null;
+  if (stage === 'preview') {
+    const reqScene = q.get('scene');
+    scene = scenes.some(s => s.id === reqScene) ? reqScene : (scenes[0]?.id || null);
+  } else {
+    const reqScene = q.get('scene');
+    if (reqScene && scenes.some(s => s.id === reqScene)) scene = reqScene;
+  }
+
+  const cutKeys = sc?.cuts ? Object.keys(sc.cuts).map(Number).filter(n => !Number.isNaN(n)) : [];
+  const lengths = (Array.isArray(data.lengths) && data.lengths.length ? data.lengths : cutKeys).map(Number);
+
+  let length = 0;
+  let cut = null;
+  let loop = null;
+
+  if (stage !== 'preview' && kind !== 'poster') {
+    const availLengths = lengths.length ? lengths : [Number(data.duration) || (kind === 'single' ? 6 : 8)];
+    const reqD = Number(q.get('d'));
+    length = availLengths.includes(reqD) ? reqD : availLengths[0];
+
+    if (kind === 'single') {
+      const repeats = Math.max(1, Math.round(length / 4));
+      const period = length / repeats;
+      loop = {period, repeats};
+    } else if (kind === 'multi') {
+      const rawCut = sc?.cuts?.[String(length)] || sc?.cuts?.[String(availLengths[0])] || null;
+      if (rawCut && Array.isArray(rawCut.scenes)) {
+        cut = {
+          length,
+          scenes: rawCut.scenes.map(w => ({
+            id: w.id,
+            start: w.start,
+            end: w.end,
+            lines: (w.lines || []).filter(k => !isHidden(k)),
+          })),
+        };
+      }
+    }
+  }
+
+  return {
+    format: fmt.id,
+    label: fmt.label,
+    width: fmt.w,
+    height: fmt.h,
+    short,
+    long,
+    ratio,
+    orientation,
+    safe,
+    formats: list.map(f => f.id),
+    kind,
+    stage,
+    lang,
+    langs,
+    dir,
+    copy,
+    lines,
+    scenes,
+    cut,
+    loop,
+    length,
+    duration: length,
+    scene,
+  };
+},{"stage":"final","kind":"multi","formats":[{"id":"9x16","label":"9:16","name":"Reels / Stories","w":1080,"h":1920,"safe":{"top":0.13,"bottom":0.2,"left":0.06,"right":0.12}},{"id":"4x5","label":"4:5","name":"Feed","w":1080,"h":1350,"safe":{"top":0.05,"bottom":0.06,"left":0.05,"right":0.05}},{"id":"1x1","label":"1:1","name":"Post","w":1080,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"16x9","label":"16:9","name":"Pre-roll / YouTube","w":1920,"h":1080,"safe":{"top":0.06,"bottom":0.1,"left":0.05,"right":0.05}}],"langs":["en","de","fr","it","es"],"lengths":[12],"scenario":{"cuts":{"12":{"note":"Full story in three calm beats: the two-currency hook, then the lime pill 'Paid in 30+ currencies' as the proof, then the answer and CTA. p1 (140+ countries) is dropped at this length because it would not read in time. French is the slowest language in the hook (4.73 s needed of 4.9 s). The pill needs 2.54 s of 2.6 s, and the close needs 4.35 s of 4.5 s, which includes a 1.0 s hold so the corner fold can close the film.","scenes":[{"id":"s1","end":4.9,"lines":["h1","h1b"],"start":0},{"id":"s2","end":7.5,"lines":["l1"],"start":4.9},{"id":"s3","end":12,"lines":["a1","cta"],"start":7.5}]}},"idea":"Every supplier and client abroad wants their own currency, and you feel the extra work; Tilvo pays each of them in their currency from one account, so it's done.","kind":"multi","lines":{"a1":{"role":"answer","text":{"de":"Von einem Konto.","en":"From one account.","es":"Desde una cuenta.","fr":"D’un seul compte.","it":"Basta un conto."},"scene":"s3","hideIn":[],"maxChars":18},"h1":{"role":"hook","text":{"de":"Fünf Währungen. Eine Woche.","en":"Five currencies. One week.","es":"Cinco divisas. Una semana.","fr":"Cinq devises. Une semaine.","it":"Cinque valute. Una settimana."},"scene":"s1","hideIn":[],"maxChars":20},"l1":{"role":"label","text":{"de":"30+ Währungen: bezahlt","en":"Paid in 30+ currencies","es":"Pagado en 30+ divisas","fr":"Payé en 30+ devises","it":"Pagato in 30+ valute"},"scene":"s2","hideIn":[],"maxChars":22},"p1":{"role":"proof","text":{"de":"Zahl in 140+ Länder.","en":"Pay 140+ countries.","es":"Paga a 140+ países.","fr":"Payez dans 140+ pays.","it":"Paga in 140+ paesi."},"scene":"s2","hideIn":["16x9"],"maxChars":22},"cta":{"role":"cta","text":{"de":"Hol dir Tilvo","en":"Get Tilvo today","es":"Prueba Tilvo","fr":"Essayez Tilvo","it":"Prova Tilvo"},"scene":"s3","hideIn":[],"maxChars":18},"h1b":{"role":"hook","text":{"de":"Zürich will Franken.","en":"Zurich wants francs.","es":"Zúrich quiere francos.","fr":"Zurich veut des francs.","it":"Zurigo vuole franchi."},"scene":"s1","hideIn":[],"maxChars":24}},"notes":"Concept kept as briefed: the international-payments story built around the Tilvo symbol with currency signs. The hook names real places and their currencies, so it works the same in every language without wordplay. The lines read as one chain: Tokyo wants yen. / Zurich wants francs. / Paid in 30+ currencies. / From one account. The pill l1 is the 'done' beat, so the corner fold belongs to it and to the end card. There is no offer line because the brief gives none. p1 is kept for longer cuts. All facts are from the brand guide (140+ countries, 30+ currencies). Forms of address: German uses du, French uses vous, Italian and Spanish use tu.\nALT HOOKS: [{\"en\":\"Paying Tokyo in yen?\",\"de\":\"Tokio in Yen zahlen?\",\"fr\":\"Payer Tokyo en yens ?\",\"it\":\"Pagare Tokyo in yen?\",\"es\":\"¿Pagar Tokio en yenes?\"}, {\"en\":\"Five currencies. One week.\",\"de\":\"Fünf Währungen. Eine Woche.\",\"fr\":\"Cinq devises. Une semaine.\",\"it\":\"Cinque valute. Una settimana.\",\"es\":\"Cinco divisas. Una semana.\"}]\nALT CTAS: [{\"en\":\"Pay anywhere now\",\"de\":\"Zahl jetzt überall\",\"fr\":\"Payez partout\",\"it\":\"Paga ovunque\",\"es\":\"Paga en todo el mundo\"}, {\"en\":\"Get Tilvo today\",\"de\":\"Hol dir Tilvo\",\"fr\":\"Essayez Tilvo\",\"it\":\"Prova Tilvo\",\"es\":\"Prueba Tilvo\"}]","theme":"Paying abroad feels like a different bank for every currency; with Tilvo, one account pays 140+ countries in 30+ currencies.","scenes":[{"id":"s1","beat":"HOOK","lines":["h1","h1b"],"story":"The viewer recognises the small dread of paying abroad: every partner wants their own currency, and each one feels like another bank, another fee, another form. A flicker of tired recognition. The product is absent."},{"id":"s2","beat":"PROOF","lines":["l1","p1"],"story":"The viewer sees every one of those payments settled, each in its own currency, at once. Relief, and a quiet click of done. The product is the one that handles all of them."},{"id":"s3","beat":"ANSWER + CTA","lines":["a1","cta"],"story":"The viewer gets the turn in words: all of it from a single account. Calm certainty, with the task closed. The product is the reward and the next step."}],"version":2,"languages":["en","de","fr","it","es"]}})</script><script>(function(){var F=window.FORMA;if(!F||!F.syncVideo||F._labArb)return;var o=F.syncVideo;F._labArb=1;
+F.syncVideo=function(v,t,off){if(!v)return;off=off||0;var q=v._labQ||(v._labQ=[]);q.push([t,off]);if(q.length>1)return;
+queueMicrotask(function(){var c=v._labQ;v._labQ=[];var p=v._labP||(v._labP={}),pick=c[c.length-1];
+if(c.length>1)for(var i=0;i<c.length;i++){var k=c[i][1].toFixed(3),g=c[i][0]-c[i][1];if(p[k]!==undefined&&Math.abs(p[k]-g)>1e-6)pick=c[i];}
+for(var j=0;j<c.length;j++)p[c[j][1].toFixed(3)]=c[j][0]-c[j][1];o.call(F,v,pick[0],pick[1]);});};})();</script><script type="importmap">{"imports":{"three":"../lib/three/build/three.min.js","three/addons/":"../lib/three/examples/jsm/"}}</script><script src="../lib/gsap.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilvo — Roll Call</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("assets/fonts/BricolageGrotesque-var.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+:root{--lime:#C8F135;--ink:#0B1F1A;--deep:#163A2F;--mist:#EEF2EE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--mist)}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;--glowA:.26;
+  background:linear-gradient(180deg,#F5F8F5 0%,#F1F4F1 30%,#EEF2EE 55%,#E5EBE6 78%,#DAE2DB 100%)}
+.glow{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:var(--glowA,.26);
+  background:radial-gradient(ellipse calc(var(--s)*62) calc(var(--s)*48) at var(--hx) calc(var(--hy) + var(--s)*14),
+   rgba(200,241,53,.85) 0%,rgba(200,241,53,.55) 16%,rgba(200,241,53,.30) 34%,rgba(200,241,53,.14) 54%,rgba(200,241,53,.05) 74%,rgba(200,241,53,0) 100%)}
+.floorshade{position:absolute;pointer-events:none;width:0;height:0;left:0;top:0;border-radius:50%;
+  background:radial-gradient(ellipse closest-side at 50% 50%,rgba(11,31,26,.24) 0%,rgba(11,31,26,.17) 22%,rgba(11,31,26,.09) 48%,rgba(11,31,26,.035) 72%,rgba(11,31,26,0) 100%)}
+#refl{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+#gl{position:absolute;inset:0}
+#gl canvas{display:block}
+.band{position:absolute;z-index:5}
+.band.top{z-index:12;pointer-events:none}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+html[data-orientation="square"] .layer,html[data-orientation="landscape"] .layer{align-items:flex-start;text-align:start}
+.hl{display:block;width:100%;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-stretch:75%;
+  font-variation-settings:"wdth" 75,"opsz" 96;color:var(--ink);font-size:116px;line-height:1;letter-spacing:0;
+  text-wrap:balance;hyphens:none;overflow-wrap:normal;word-break:normal;white-space:nowrap}
+html[data-orientation="square"] .hl,html[data-orientation="landscape"] .hl{white-space:normal}
+html[data-orientation="square"] .hl + .hl,html[data-orientation="landscape"] .hl + .hl{margin-top:.18em}
+.fb-head .hl{font-family:"Arial Narrow","Roboto Condensed",system-ui,sans-serif}
+.lw{display:block;overflow:hidden;padding:.2em .08em;margin:-.2em -.08em}
+.li{display:block;white-space:nowrap;opacity:0;will-change:transform}
+/* pill */
+.pillwrap{position:relative;display:inline-block;font-family:"Inter",system-ui,sans-serif;font-weight:600;font-size:46px;line-height:1.12;
+  color:var(--ink);letter-spacing:0;--pc:0;opacity:0}
+.pillwrap .plate{position:absolute;inset:0;background:var(--lime);border-radius:1.4em 0 1.4em 1.4em;transform-origin:0 50%;
+  clip-path:polygon(0 0,calc(100% - var(--pc)*1px) 0,100% calc(var(--pc)*1px),100% 100%,0 100%)}
+[dir="rtl"] .pillwrap .plate{transform-origin:100% 50%}
+.pillwrap .pin{position:relative;display:flex;align-items:center;gap:.48em;padding:.7em 1.35em .7em .85em;white-space:nowrap}
+.pillwrap .dot{width:.6em;height:.6em;border-radius:50%;background:var(--ink);flex:none}
+.pillwrap .pt{display:block;min-width:0}
+.pillwrap .pfw{position:absolute;right:0;top:0;width:calc(var(--pc)*1px);height:calc(var(--pc)*1px);filter:drop-shadow(-2px 3px 3px rgba(11,31,26,.25))}
+.pillwrap .pf{width:100%;height:100%;background:linear-gradient(225deg,#DDF77A 0%,#B4D92B 55%,#9BBD22 100%);clip-path:polygon(0 0,0 100%,100% 100%)}
+.mark{position:absolute;z-index:6}
+.mark img{display:block;height:100%;width:auto}
+/* end card */
+.endcard{position:absolute;inset:0;z-index:10;--p:0;--fc:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(225deg,#000 calc(var(--p)*1% - 30%),rgba(0,0,0,0) calc(var(--p)*1%));
+  mask-image:linear-gradient(225deg,#000 calc(var(--p)*1% - 30%),rgba(0,0,0,0) calc(var(--p)*1%))}
+.endcard .sheet{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 40% 45%,#CFF548 0%,#C8F135 55%,#C2EB2F 100%);
+  clip-path:polygon(0 0,calc(100% - var(--fc)*1px) 0,100% calc(var(--fc)*1px),100% 100%,0 100%)}
+.endcard .flapwrap{position:absolute;right:0;top:0;width:calc(var(--fc)*1px);height:calc(var(--fc)*1px);filter:drop-shadow(-10px 16px 22px rgba(11,31,26,.28))}
+.endcard .flap{width:100%;height:100%;clip-path:polygon(0 0,100% 100%,0 100%);
+  background:linear-gradient(225deg,#E2FA86 0%,#C3E832 38%,#A9CC27 72%,#93B41E 100%)}
+.ec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+html[data-orientation="square"] .ec,html[data-orientation="landscape"] .ec{align-items:flex-start}
+.ghost{flex:none}
+.wm{height:calc(var(--s)*13);margin-top:calc(var(--s)*7);opacity:0}
+.wm img{height:100%;width:auto;display:block}
+.cta{position:relative;display:inline-block;margin-top:calc(var(--s)*8);font-family:"Inter",system-ui,sans-serif;font-weight:600;
+  font-size:44px;line-height:1.12;color:var(--lime);padding:.72em 1.36em;white-space:nowrap;letter-spacing:0}
+.cta .cplate{position:absolute;inset:0;background:var(--ink);border-radius:999px;transform-origin:0 50%}
+[dir="rtl"] .cta .cplate{transform-origin:100% 50%}
+.cta .lw{position:relative}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow"></div>
+  <div class="floorshade"></div>
+  <canvas id="refl"></canvas>
+  <div id="gl"></div>
+  <div class="band" id="band">
+    <div class="layer" id="hookL"></div>
+    <div class="layer" id="pillL"></div>
+  </div>
+  <div class="mark" id="mark"><img crossorigin="anonymous" src="assets/tilvo-wordmark.svg" alt="tilvo"></div>
+  <div class="endcard" id="endcard">
+    <div class="sheet"></div>
+    <div class="flapwrap"><div class="flap"></div></div>
+    <div class="ec" id="ec">
+      <div class="ghost" id="ghost"></div>
+      <div class="wm" id="wm"><img crossorigin="anonymous" src="assets/tilvo-wordmark.svg" alt="tilvo"></div>
+      <div class="cta" id="cta"><span class="cplate"></span><span class="lw"><span class="li" id="ctaT"></span></span></div>
+    </div>
+  </div>
+  <div class="band top" id="bandTop"><div class="layer" id="a1L"></div></div>
+</div>
+
+<script type="application/json" id="forma-motion">
+{"scenes":{
+"s1":{"in":"Frame 0: lime symbol slab (yaw -12, corner square, scored) with chrome ¥ € $ £ CHF orbiting at 0.12 rev/s; 'Tokyo wants yen.' already set. ¥ steps forward out of the ring, larger, turned square to camera.",
+      "hold":"At mid-window ¥ slides back into its slot and CHF swings forward as 'Zurich wants francs.' rises in. The orbit never stops.",
+      "out":"The orbit keeps one constant speed through the whole film; CHF returns to its slot; hook lines exit upward through their masks."},
+"s2":{"in":"A fold ripples round the ring clockwise from CHF: each chrome corner hinges down to show satin lime; the symbol's own corner folds last with a small rebound. The lime pill draws in from the start, its text rises, its corner folds.",
+      "hold":"Ring breathes 1.5 deg; lime under-light rises 15% to 45%.",
+      "out":"Pill lifts out; the folded ring starts turning again."},
+"s3":{"in":"'From one account.' rises in over the turning ring while the camera pushes in 6%.",
+      "hold":"Lime floods from the top-right corner with a long feather; the line glides to the end card, the ink wordmark and the ink CTA pill rise.",
+      "out":"The frame's top-right corner folds down and everything holds for over 1 s."}},
+"recurring":"The folded corner as 'done': glyph corners, the symbol corner, the pill corner, the frame corner."}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const F = window.FORMA;
+const W = F.width, H = F.height, SHORT = Math.min(W, H), S = SHORT / 100;
+const fmt = F.format;
+const PORTRAIT = F.orientation ? F.orientation === 'portrait' : H > W * 1.05;
+const RTL = F.dir === 'rtl';
+const safe = Object.assign({ top: 0, bottom: 0, left: 0, right: 0 }, F.safe || {});
+const root = document.documentElement;
+const stage = document.getElementById('stage');
+const C = k => (F.copy && typeof F.copy[k] === 'string' && F.copy[k].trim().length) ? F.copy[k] : null;
+const nb = s => s.replace(/(\d[\d.,]*\+?)\s+/g, '$1\u00A0');
+const DEG = Math.PI / 180;
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const eIO = x => { x = clamp01(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eO = x => { x = clamp01(x); return 1 - (1 - x) * (1 - x); };
+const eI = x => { x = clamp01(x); return x * x; };
+
+/* ---------- cut ---------- */
+const CUT = (F.cut && F.cut.scenes && F.cut.scenes.length) ? F.cut : {
+  length: F.length || 12,
+  scenes: [{ id: 's1', start: 0, end: 4.9, lines: ['h1', 'h1b'] }, { id: 's2', start: 4.9, end: 7.5, lines: ['l1'] }, { id: 's3', start: 7.5, end: 12, lines: ['a1', 'cta'] }]
+};
+const LEN = CUT.length || F.length || 12;
+CUT.scenes.forEach(s => { if (!Array.isArray(s.lines)) s.lines = []; });
+const WIN = {}; CUT.scenes.forEach(s => { WIN[s.id] = s; });
+const inCut = k => CUT.scenes.some(s => s.lines.includes(k)) && !!C(k);
+const w1 = WIN.s1 || { start: 0, end: 0, lines: [] };
+const w2 = WIN.s2 || null;
+const w3 = WIN.s3 || null;
+const tH = w1.start + (w1.end - w1.start) * 0.5;
+
+/* ---------- layout per format ---------- */
+const LAY = ({
+  '9x16': { hx: W * 0.5, hy: 962, ppu: 215 },
+  '4x5': { hx: W * 0.5, hy: 728, ppu: 207 },
+  '1x1': { hx: 735, hy: 548, ppu: 128 },
+  '16x9': { hx: 1300, hy: 548, ppu: 168 }
+})[fmt] || (PORTRAIT ? { hx: W * .5, hy: H * .47, ppu: W / 5.5 } : { hx: W * .68, hy: H * .51, ppu: H / 6.4 });
+if (RTL && !PORTRAIT) LAY.hx = W - LAY.hx;
+stage.style.setProperty('--hx', LAY.hx + 'px');
+stage.style.setProperty('--hy', LAY.hy + 'px');
+const WIDE = !PORTRAIT && W / H > 1.5;
+const RX0 = WIDE ? 2.6 : 1.95, RY0 = 1.4, RZ0 = 2.1;
+let RX = RX0, RY = RY0, RZ = RZ0;
+/* the called glyph steps forward on the ring's front point (no longer raised over the slab face) */
+const CALL_OLD = { dx: -0.3, dy: 0.7, s: 0.38 }, CALL_NEW = { dx: -0.3, dy: 0, s: 0.3 };
+let CALL = CALL_NEW;
+/* ring: an ellipse (RX wide, RY high, RZ deep) grown at load until every glyph clears the slab by 10% of its size,
+   in 3D and in the picture; the forward step of a called glyph is PUSH units toward camera */
+let PUSH = 0.9;
+/* placement on top of the restored layout: group lifted by 10% of the frame height, 90% scale in 1:1 and 16:9 */
+const LIFT = 0.10, GSCALE = PORTRAIT ? 1 : 0.9;
+let HOOK_OUT = 0;
+
+const TYPE = ({
+  '9x16': { hk: 132, min: 60, ec: 132, pill: 48, cta: 44, mark: 58 },
+  '4x5': { hk: 112, min: 56, ec: 124, pill: 44, cta: 42, mark: 50 },
+  '1x1': { hk: 72, min: 42, ec: 112, pill: 34, cta: 38, mark: 48 },
+  '16x9': { hk: 104, min: 52, ec: 120, pill: 40, cta: 40, mark: 48 }
+})[fmt] || { hk: Math.round(S * 9.6), min: Math.round(S * 4.8), ec: Math.round(S * 11), pill: Math.round(S * 4), cta: Math.round(S * 3.8), mark: Math.round(S * 4.8) };
+
+const BAND = (() => {
+  if (PORTRAIT) {
+    const L = Math.max(safe.left, Math.round(S * 5.5)), Rr = Math.max(safe.right, Math.round(S * 5.5));
+    const top = fmt === '9x16' ? safe.top + 20 : Math.max(safe.top + 30, 96);
+    return { x: L, top, width: W - L - Rr, height: fmt === '9x16' ? 266 : 226 };
+  }
+  if (!WIDE) { const x = Math.max(safe.left + 16, 70); return { x, top: 180, width: 330, height: 700 }; }
+  const x = Math.max(safe.left + 24, 120); return { x, top: 160, width: 600, height: 700 };
+})();
+/* portrait: one vertical axis through the safe area (Reels UI sits on the right), shared by copy, hero, mark and end card */
+const AXIS = PORTRAIT ? BAND.x + BAND.width / 2 : W / 2;
+if (PORTRAIT) { LAY.hx = AXIS; stage.style.setProperty('--hx', LAY.hx + 'px'); }
+
+const band = document.getElementById('band'), bandTop = document.getElementById('bandTop');
+[band, bandTop].forEach(b => {
+  b.style[(RTL && !PORTRAIT) ? 'right' : 'left'] = BAND.x + 'px';
+  b.style.top = BAND.top + 'px'; b.style.width = BAND.width + 'px'; b.style.height = BAND.height + 'px';
+});
+const mark = document.getElementById('mark');
+mark.style.height = TYPE.mark + 'px';
+if (PORTRAIT) { mark.style.bottom = Math.max(safe.bottom, 40) + 'px'; mark.style.left = AXIS + 'px'; mark.style.transform = 'translateX(-50%)'; }
+else { mark.style.bottom = Math.max(safe.bottom + 16, 64) + 'px'; mark.style[RTL ? 'right' : 'left'] = BAND.x + 'px'; }
+
+const EC = document.getElementById('endcard');
+const ecIn = document.getElementById('ec');
+ecIn.style.paddingTop = safe.top + 'px'; ecIn.style.paddingBottom = safe.bottom + 'px';
+if (!PORTRAIT) ecIn.style.paddingInlineStart = BAND.x + 'px';
+else { ecIn.style.paddingLeft = BAND.x + 'px'; ecIn.style.paddingRight = (W - BAND.x - BAND.width) + 'px'; }
+const FC = Math.round(S * 26);
+
+/* ---------- text helpers ---------- */
+function fitBox(els, box, max, min) {
+  const ok = () => {
+    let hs = 0;
+    for (const el of els) {
+      if (el.scrollWidth > el.clientWidth + 1) return false;
+      hs += el.offsetHeight + (parseFloat(getComputedStyle(el).marginTop) || 0);
+    }
+    return hs <= box.clientHeight + 0.5;
+  };
+  let size = max;
+  for (; size >= min; size -= 1) { els.forEach(e => { e.style.fontSize = size + 'px'; }); if (ok()) return size; }
+  els.forEach(e => { e.style.fontSize = min + 'px'; });
+  return min;
+}
+function splitLines(el) {
+  const words = el.textContent.split(' ');
+  el.textContent = '';
+  const spans = words.map((w, i) => {
+    const s = document.createElement('span'); s.textContent = w; el.appendChild(s);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  const rows = []; let last = null;
+  spans.forEach(s => { const top = s.offsetTop; if (last === null || Math.abs(top - last) > 2) { rows.push([]); last = top; } rows[rows.length - 1].push(s.textContent); });
+  el.textContent = '';
+  return rows.map(r => {
+    const lw = document.createElement('span'); lw.className = 'lw';
+    const li = document.createElement('span'); li.className = 'li'; li.textContent = r.join(' ');
+    lw.appendChild(li); el.appendChild(lw); return li;
+  });
+}
+
+/* ---------- build copy ---------- */
+const HL = {};
+const hookL = document.getElementById('hookL'), pillL = document.getElementById('pillL'), a1L = document.getElementById('a1L');
+let PILL = null, A1 = null, CTA = null;
+const WM = document.getElementById('wm');
+
+function buildCopy() {
+  const allText = Object.values(F.copy || {}).join(' ');
+  try { if (!document.fonts.check('800 16px "Bricolage Grotesque"', allText)) root.classList.add('fb-head'); } catch (e) { console.error(e); }
+
+  const hookKeys = w1.lines.filter(k => (k === 'h1' || k === 'h1b') && C(k));
+  hookKeys.forEach(k => { const el = document.createElement('div'); el.className = 'hl'; el.textContent = nb(C(k)); hookL.appendChild(el); HL[k] = { el }; });
+  const hookEls = hookKeys.map(k => HL[k].el);
+  if (hookEls.length) fitBox(hookEls, band, TYPE.hk, TYPE.min);
+
+  if (inCut('a1')) {
+    const el = document.createElement('div'); el.className = 'hl'; el.textContent = nb(C('a1')); a1L.appendChild(el);
+    fitBox([el], bandTop, TYPE.hk, TYPE.min);
+    A1 = { el };
+  }
+  hookKeys.forEach(k => { HL[k].lis = splitLines(HL[k].el); });
+  if (A1) A1.lis = splitLines(A1.el);
+
+  if (inCut('l1')) {
+    const wrap = document.createElement('div'); wrap.className = 'pillwrap';
+    wrap.innerHTML = '<div class="plate"></div><div class="pin"><span class="dot"></span><span class="lw pt"><span class="li"></span></span></div><div class="pfw"><div class="pf"></div></div>';
+    const li = wrap.querySelector('.li'); li.textContent = nb(C('l1'));
+    pillL.appendChild(wrap);
+    let fs = TYPE.pill; const minFs = Math.max(26, Math.round(TYPE.pill * 0.7));
+    wrap.style.fontSize = fs + 'px';
+    while (wrap.offsetWidth > BAND.width && fs > minFs) { fs -= 1; wrap.style.fontSize = fs + 'px'; }
+    if (wrap.offsetWidth > BAND.width) {
+      /* two-line pill: shrink until the longest unbreakable chunk fits, then size the plate to the text */
+      const pin = wrap.querySelector('.pin'); pin.style.whiteSpace = 'normal';
+      li.style.whiteSpace = 'normal'; li.style.textWrap = 'balance';
+      wrap.style.maxWidth = BAND.width + 'px';
+      const minWrap = Math.max(20, Math.round(TYPE.pill * 0.6));
+      for (fs = TYPE.pill; fs > minWrap; fs -= 1) {
+        wrap.style.fontSize = fs + 'px';
+        if (li.scrollWidth <= li.clientWidth + 0.5 && wrap.offsetWidth <= BAND.width) break;
+      }
+      wrap.style.fontSize = fs + 'px';
+      const rg = document.createRange(); rg.selectNodeContents(li);
+      let L0 = 1e9, R0 = -1e9;
+      for (const r of rg.getClientRects()) { if (r.width < 0.5) continue; L0 = Math.min(L0, r.left); R0 = Math.max(R0, r.right); }
+      if (R0 > L0) { li.style.width = Math.ceil(R0 - L0 + 2) + 'px'; wrap.style.maxWidth = 'none'; }
+    }
+    PILL = { wrap, plate: wrap.querySelector('.plate'), dot: wrap.querySelector('.dot'), lis: [li], pc: Math.round(fs * 0.87) };
+  }
+
+  const ctaEl = document.getElementById('cta');
+  if (inCut('cta')) {
+    const t = document.getElementById('ctaT'); t.textContent = nb(C('cta'));
+    let fs = TYPE.cta; ctaEl.style.fontSize = fs + 'px';
+    const maxW = PORTRAIT ? BAND.width : W - BAND.x - Math.max(safe.right, 60);
+    while (ctaEl.offsetWidth > maxW && fs > 24) { fs -= 1; ctaEl.style.fontSize = fs + 'px'; }
+    CTA = { el: ctaEl, plate: ctaEl.querySelector('.cplate'), lis: [t] };
+  } else ctaEl.style.display = 'none';
+
+  if (A1) {
+    const el = A1.el, er = el.getBoundingClientRect();
+    let L = 1e9, T = 1e9, Rr = -1e9, B = -1e9;
+    A1.lis.forEach(li => {
+      const rg = document.createRange(); rg.selectNodeContents(li); const r = rg.getBoundingClientRect(); const lr = li.getBoundingClientRect();
+      L = Math.min(L, r.left); Rr = Math.max(Rr, r.right); T = Math.min(T, lr.top); B = Math.max(B, lr.bottom);
+    });
+    const w = Rr - L, h = B - T;
+    const fa = parseFloat(getComputedStyle(el).fontSize);
+    const maxW = PORTRAIT ? BAND.width : W - BAND.x - Math.max(safe.right, 60);
+    const s = Math.max(1, Math.min(TYPE.ec / fa, maxW / w));
+    const ghost = document.getElementById('ghost');
+    ghost.style.width = (w * s) + 'px'; ghost.style.height = (h * s) + 'px';
+    const gr = ghost.getBoundingClientRect();
+    A1.s = s; A1.dx = gr.left - L; A1.dy = gr.top - T;
+    A1.origin = (L - er.left) + 'px ' + (T - er.top) + 'px';
+  }
+}
+
+/* ---------- glyph tracing (real Bricolage outlines: raster + marching squares) ---------- */
+const SEG = {1:[['L','B']],2:[['B','R']],3:[['L','R']],4:[['T','R']],5:[['L','B'],['T','R']],6:[['T','B']],7:[['T','L']],
+  8:[['T','L']],9:[['T','B']],10:[['T','L'],['B','R']],11:[['T','R']],12:[['L','R']],13:[['R','B']],14:[['L','B']]};
+function trace(cv) {
+  const w = cv.width, h = cv.height, d = cv.getContext('2d').getImageData(0, 0, w, h).data;
+  const A = new Float32Array(w * h); for (let i = 0; i < w * h; i++) A[i] = d[i * 4 + 3] / 255;
+  const nodes = new Map(), W1 = w + 1;
+  const node = (k, x, y) => { let o = nodes.get(k); if (!o) { o = { x, y, n: [], v: 0 }; nodes.set(k, o); } return o; };
+  const lp = (a, b) => { if (b === a) return .5; const t = (.5 - a) / (b - a); return t < 0 ? 0 : t > 1 ? 1 : t; };
+  for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
+    const tl = A[y * w + x], tr = A[y * w + x + 1], bl = A[(y + 1) * w + x], br = A[(y + 1) * w + x + 1];
+    const idx = (tl > .5 ? 8 : 0) | (tr > .5 ? 4 : 0) | (br > .5 ? 2 : 0) | (bl > .5 ? 1 : 0);
+    if (idx === 0 || idx === 15) continue;
+    const E = {
+      T: () => node((y * W1 + x) * 2, x + lp(tl, tr), y),
+      B: () => node(((y + 1) * W1 + x) * 2, x + lp(bl, br), y + 1),
+      L: () => node((y * W1 + x) * 2 + 1, x, y + lp(tl, bl)),
+      R: () => node((y * W1 + x + 1) * 2 + 1, x + 1, y + lp(tr, br))
+    };
+    for (const [a, b] of SEG[idx]) { const na = E[a](), nb2 = E[b](); na.n.push(nb2); nb2.n.push(na); }
+  }
+  const loops = [];
+  for (const o of nodes.values()) {
+    if (o.v) continue;
+    const pts = []; let prev = null, cur = o, guard = 0;
+    while (cur && !cur.v && guard++ < 200000) {
+      cur.v = 1; pts.push([cur.x, cur.y]);
+      const nx = cur.n[0] !== prev ? cur.n[0] : cur.n[1]; prev = cur; cur = nx;
+    }
+    if (pts.length > 8) loops.push(pts);
+  }
+  return loops;
+}
+function rdpOpen(p, eps) {
+  if (p.length < 3) return p.slice();
+  const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1;
+  const st = [[0, p.length - 1]];
+  while (st.length) {
+    const [a, b] = st.pop(); let md = 0, mi = -1;
+    const [ax, ay] = p[a], [bx, by] = p[b], dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1e-9;
+    for (let i = a + 1; i < b; i++) { const dd = Math.abs((p[i][0] - ax) * dy - (p[i][1] - ay) * dx) / L; if (dd > md) { md = dd; mi = i; } }
+    if (md > eps && mi > 0) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
+  }
+  return p.filter((_, i) => keep[i]);
+}
+function rdpLoop(p, eps) {
+  let j = 0, md = 0; for (let i = 1; i < p.length; i++) { const d = Math.hypot(p[i][0] - p[0][0], p[i][1] - p[0][1]); if (d > md) { md = d; j = i; } }
+  const a = rdpOpen(p.slice(0, j + 1), eps), b = rdpOpen(p.slice(j).concat([p[0]]), eps);
+  return a.slice(0, -1).concat(b.slice(0, -1));
+}
+const area = p => { let s = 0; for (let i = 0, n = p.length; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
+const inside = (pt, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) c = !c; } return c; };
+function shapesFrom(cv, cx, cy, u, minArea) {
+  const loops = trace(cv).map(l => rdpLoop(l, 0.32)).filter(l => l.length > 3 && Math.abs(area(l)) > minArea);
+  const info = loops.map(l => ({ l, a: Math.abs(area(l)), depth: 0, parent: null }));
+  info.forEach(A => { info.forEach(B => { if (A !== B && B.a > A.a && inside(A.l[0], B.l)) { A.depth++; if (!A.parent || B.a < A.parent.a) A.parent = B; } }); });
+  const toV = l => l.map(([x, y]) => new THREE.Vector2((x - cx) * u, -(y - cy) * u));
+  const shapes = new Map();
+  info.filter(i => i.depth % 2 === 0).forEach(i => shapes.set(i, new THREE.Shape(toV(i.l))));
+  info.filter(i => i.depth % 2 === 1 && i.parent && shapes.has(i.parent)).forEach(i => shapes.get(i.parent).holes.push(new THREE.Path(toV(i.l))));
+  return [...shapes.values()];
+}
+const FONT_PX = 420, PAD = 40, U = 1 / 320;
+function glyphRaster(txt) {
+  const m = document.createElement('canvas').getContext('2d');
+  const font = `800 ${FONT_PX}px "Bricolage Grotesque"`;
+  m.font = font; if ('fontStretch' in m) m.fontStretch = 'condensed';
+  const tw = Math.ceil(m.measureText(txt).width);
+  const cv = document.createElement('canvas'); cv.width = tw + PAD * 2; cv.height = Math.ceil(FONT_PX * 1.3) + PAD * 2;
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.font = font; if ('fontStretch' in g) g.fontStretch = 'condensed';
+  g.fillStyle = '#000'; g.textBaseline = 'alphabetic'; g.fillText(txt, PAD, PAD + FONT_PX * 1.0);
+  const d = g.getImageData(0, 0, cv.width, cv.height).data;
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 127) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return { cv, x0, y0, x1, y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+}
+function cutCanvas(R, k, mode) {
+  const c2 = document.createElement('canvas'); c2.width = R.cv.width; c2.height = R.cv.height;
+  const g = c2.getContext('2d', { willReadFrequently: true }); g.drawImage(R.cv, 0, 0);
+  g.globalCompositeOperation = mode === 'main' ? 'destination-out' : 'destination-in';
+  g.beginPath(); g.moveTo(k - 4000, -4000); g.lineTo(k + 8000, 8000); g.lineTo(40000, -4000); g.closePath(); g.fillStyle = '#000'; g.fill();
+  return c2;
+}
+
+/* ---------- motion model (pure functions of t) ---------- */
+const OMEGA = 43.2, DB = 0.7;
+const t1 = Math.max(w1.start, w1.end - 0.6), tb = t1 + DB;
+const ts3 = w3 ? Math.max(tb + 0.1, w3.start - 0.2) : LEN + 1;
+const OM3 = 16, T3 = 1.2;
+/* one constant orbit speed (0.12 rev/s) for the whole film, driven only by t: no pauses, no easing, no jumps.
+   Frame 0 is unchanged from the approved thumbnail. */
+const ringR = t => OMEGA * (t1 - t) + OMEGA * DB / 2;
+const yawAmp = t => 28;
+const normTh = th => ((th - 90 + 180) % 360 + 360) % 360 - 180 + 90;
+const FOLD0 = w2 ? w2.start + 0.15 : (w3 ? w3.start + 0.1 : LEN + 1);
+const SLAB_FOLD = FOLD0 + 0.56;
+function foldCurve(u) {
+  if (u <= 0) return 0; if (u >= 1) return 180;
+  if (u < 0.7) { const x = u / 0.7; return 180 * x * x; }
+  return 180 - 9 * Math.sin(Math.PI * (u - 0.7) / 0.3);
+}
+const GLYPH_DEFS = [
+  { g: '¥', slot: -90, order: 3 },
+  { g: '€', slot: -18, order: 4 },
+  { g: 'CHF', slot: 54, order: 0 },
+  { g: '£', slot: 126, order: 1 },
+  { g: '$', slot: 198, order: 2 }
+];
+const IY = 0, ICHF = 2;
+const CALLS = [];
+{
+  const hk = w1.lines.filter(k => (k === 'h1' || k === 'h1b') && C(k));
+  if (hk.includes('h1') && hk.includes('h1b')) { CALLS.push({ i: IY, start: w1.start + 0.2, end: tH }, { i: ICHF, start: tH, end: w1.end }); }
+  else if (hk.includes('h1')) CALLS.push({ i: IY, start: w1.start + 0.2, end: w1.end });
+  else if (hk.includes('h1b')) CALLS.push({ i: ICHF, start: w1.start + 0.2, end: w1.end });
+}
+function callW(i, t) {
+  let c = 0, f = 0, y = 0;
+  for (const cl of CALLS) {
+    if (cl.i !== i) continue;
+    const cc = eIO((t - cl.start) / 0.55) * (1 - eIO((t - (cl.end - 0.6)) / 0.5));
+    const ff = eO((t - (cl.start - 0.05)) / 0.45) * (1 - eI((t - (cl.end - 0.35)) / 0.45));
+    if (cc > c) { c = cc; y = 10 - 20 * clamp01((t - cl.start) / Math.max(0.1, cl.end - cl.start)); }
+    if (ff > f) f = ff;
+  }
+  return [c, f, y];
+}
+
+/* ---------- 3D ---------- */
+let FLOOR_Y = -2.55;
+const AXF = new THREE.Vector3(1, -1, 0).normalize();
+let R3 = null;
+const rc = document.getElementById('refl');
+const rctx = rc.getContext('2d');
+
+function applyFold(pivot, mesh, a, sMin, front, back) {
+  pivot.quaternion.setFromAxisAngle(AXF, a * DEG);
+  const k = clamp01(a / 180);
+  mesh.scale.z = 1 - (1 - sMin) * (k * k * (3 - 2 * k));
+  mesh.material = a < 90 ? front : back;
+}
+
+async function build3D() {
+  await document.fonts.load(`800 ${FONT_PX}px "Bricolage Grotesque"`, '€$£¥CHF');
+  const pr = F.pixelRatio || 1;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer:false });
+  renderer.setPixelRatio(pr);
+  renderer.setSize(W, H);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = false;
+  renderer.setClearColor(0x000000, 0);
+  document.getElementById('gl').appendChild(renderer.domElement);
+  rc.width = renderer.domElement.width; rc.height = renderer.domElement.height;
+
+  const sc = new THREE.Scene();
+  /* PMREM RoomEnvironment: bright studio for the chrome, plus ink strips for crisp contrast lines and lime panels
+     standing in for the slab and its floor glow, so the chrome carries lime reflections */
+  const room = new RoomEnvironment();
+  const envBox = (x, y, z, sx, sy, sz, col, k) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k) }));
+    m.position.set(x, y, z); m.scale.set(sx, sy, sz); room.add(m);
+  };
+  envBox(-5.5, 6, 11, 1.2, 16, 0.3, 0x0B1F1A, 1); envBox(6.5, 6, 11, 0.9, 16, 0.3, 0x0B1F1A, 1);
+  envBox(0, 2.6, -9, 7, 7, 0.3, 0xC8F135, 2.2);
+  envBox(0, -0.6, 7, 14, 0.25, 6, 0xC8F135, 1.6);
+  envBox(-11, 4, 2, 0.3, 6, 6, 0xC8F135, 1.2); envBox(11, 4, 2, 0.3, 6, 6, 0xC8F135, 1.2);
+  const pm = new THREE.PMREMGenerator(renderer); sc.environment = pm.fromScene(room, 0.04).texture;
+  /* the lime surfaces see a neutral studio (no lime panels), so no light tints their colour */
+  const neutralEnv = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const dist = 21.1;
+  const cam = new THREE.PerspectiveCamera(30, W / H, 8, 42);
+  cam.position.set(0, 2.2, 21); cam.lookAt(0, 0, 0);
+  const setCam = () => {
+    cam.fov = 2 * Math.atan((H / LAY.ppu) / 2 / dist) * 180 / Math.PI;
+    cam.setViewOffset(W, H, W / 2 - LAY.hx, H / 2 - LAY.hy, W, H);
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld(true);
+  };
+  setCam();
+
+  /* neutral white light only: no lime or yellow tint on the slab */
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xD6DAD7, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(-4, 9, 7); sc.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(6, 2, 5); sc.add(fill);
+
+  /* no cast shadows: one soft contact shadow (.floorshade) sits under the group; floor is only the mirror plane */
+  const floor = new THREE.Object3D(); floor.position.y = FLOOR_Y; sc.add(floor);
+
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xF4F7F5, metalness: 1, roughness: 0.12, envMapIntensity: 1.0 });
+  /* lime is brand-exact: THREE.Color('#C8F135') under sRGB colour management, no emissive, not tone-mapped.
+     The colour is never altered; one neutral exposure factor (uK, same for all channels, so the hue is kept)
+     is measured below so the lit face reads #C8F135 like the end card. */
+  const uK = { value: 1 };
+  const kPatch = m => {
+    m.onBeforeCompile = sh => {
+      sh.uniforms.uK = uK;
+      sh.fragmentShader = 'uniform float uK;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= uK;\n#include <tonemapping_fragment>');
+    };
+    m.customProgramCacheKey = () => 'tilvo-limeK';
+    return m;
+  };
+  const LIME = new THREE.Color('#C8F135');
+  const limeM = kPatch(new THREE.MeshStandardMaterial({ color: LIME.clone(), roughness: 0.45, metalness: 0, envMap: neutralEnv, envMapIntensity: 0.3, toneMapped: false }));
+  const limeSatin = kPatch(new THREE.MeshStandardMaterial({ color: LIME.clone(), roughness: 0.55, metalness: 0, envMap: neutralEnv, envMapIntensity: 0.3, toneMapped: false }));
+  const underM = kPatch(new THREE.MeshStandardMaterial({ color: new THREE.Color('#B4DB2C'), roughness: 0.5, metalness: 0, envMap: neutralEnv, envMapIntensity: 0.3, toneMapped: false }));
+  const inkM = new THREE.MeshPhysicalMaterial({ color: 0x0B1F1A, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.15, envMapIntensity: 0.5 });
+
+  const rootG = new THREE.Group(); sc.add(rootG);
+
+  /* slab from tilvo-symbol.svg: body, scored corner, inset ink t */
+  const svgTxt = await (await fetch('assets/tilvo-symbol.svg')).text();
+  const sp = new SVGLoader().parse(svgTxt).paths;
+  const SL = 2.1 / 512, D = 112, BT = 9, BS = 8;
+  const ext = (shapes, depth, bt, bs, segs, cs) => { const g = new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: true, bevelThickness: bt, bevelSize: bs, bevelSegments: segs, curveSegments: cs }); return g; };
+  const slab = new THREE.Group(); const sIn = new THREE.Group(); sIn.scale.setScalar(SL); slab.add(sIn);
+  const bodyG = ext(SVGLoader.createShapes(sp[0]), D, BT, BS, 5, 40); bodyG.rotateX(Math.PI); bodyG.translate(-256, 256, D / 2); bodyG.computeVertexNormals();
+  const body = new THREE.Mesh(bodyG, limeM); body.castShadow = true; body.receiveShadow = true; sIn.add(body);
+  const slabFront = D / 2 + BT;
+  const tG = ext(SVGLoader.createShapes(sp[2]), 12, 2, 1.6, 3, 24); tG.rotateX(Math.PI); tG.translate(-256, 256, slabFront + 6);
+  const tm = new THREE.Mesh(tG, inkM); tm.castShadow = true; sIn.add(tm);
+  const cs = new THREE.Shape();
+  cs.moveTo(413, -5); cs.lineTo(468, -5); cs.absarc(468, 44, 49, -Math.PI / 2, 0, false); cs.lineTo(517, 99); cs.lineTo(413, -5);
+  const CH = 418 - 3 * Math.SQRT2, EPS = 4;
+  const cG = ext([cs], 2 * slabFront - 6, 3, 3, 4, 24); cG.rotateX(Math.PI); cG.translate(-256 - CH / 2, 256 - CH / 2, -(3 + EPS));
+  const sPivot = new THREE.Object3D(); sPivot.position.set(CH / 2, CH / 2, slabFront + EPS); sIn.add(sPivot);
+  const sFlap = new THREE.Mesh(cG, limeM); sFlap.castShadow = true; sPivot.add(sFlap);
+  slab.rotation.x = 3 * DEG;
+  rootG.add(slab);
+
+  /* chrome glyphs with scored, hinged corners */
+  /* whole glyph: the hinged corner is a small dog-ear of the glyph's own outline, closed seam at rest,
+     sized so every letter stays whole and readable after it folds (CHF keeps its F) */
+  const GD = 0.2, GBT = 0.022, GBS = 0.016, BC = 0.010, EPSG = 0.02, GAP = 1.5;
+  const glyphs = GLYPH_DEFS.map(def => {
+    const R = glyphRaster(def.g), grp = new THREE.Group();
+    const cpx = (def.g.length > 1 ? 0.16 : 0.3) * Math.min(R.x1 - R.x0, R.y1 - R.y0);
+    const k = R.x1 - R.y0 - cpx;
+    const mainG = new THREE.ExtrudeGeometry(shapesFrom(cutCanvas(R, k - GAP, 'main'), R.cx, R.cy, U, 6), { depth: GD, bevelEnabled: true, bevelThickness: GBT, bevelSize: GBS, bevelSegments: 3, curveSegments: 4 });
+    mainG.translate(0, 0, -GD / 2);
+    const mm = new THREE.Mesh(mainG, chrome); mm.castShadow = true; grp.add(mm);
+    const cShapes = shapesFrom(cutCanvas(R, k + GAP, 'corner'), R.cx, R.cy, U, 40);
+    let pivot = null, flap = null;
+    if (cShapes.length) {
+      const depthC = GD + 2 * GBT - 2 * BC;
+      const cg = new THREE.ExtrudeGeometry(cShapes, { depth: depthC, bevelEnabled: true, bevelThickness: BC, bevelSize: BC, bevelSegments: 3, curveSegments: 4 });
+      const kh = k + GAP - (BC / U) * Math.SQRT2;
+      const m = (kh - R.cx + R.cy) * U;
+      cg.translate(-m / 2, -m / 2, -(depthC + BC) - EPSG);
+      pivot = new THREE.Object3D(); pivot.position.set(m / 2, m / 2, GD / 2 + GBT + EPSG); grp.add(pivot);
+      flap = new THREE.Mesh(cg, chrome); flap.castShadow = true; pivot.add(flap);
+    }
+    const wW = (R.x1 - R.x0) * U;
+    rootG.add(grp);
+    const hU = (R.y1 - R.y0) * U;
+    /* glyph height 30% of the slab height (2.1 units); wide CHF capped in width */
+    const base = Math.min(0.30 * 2.1 / hU, 0.95 / wW);
+    return { grp, main: mm, pivot, flap, slot: def.slot, order: def.order, base, wW, hU };
+  });
+  sc.traverse(o => { if (o.material && o.material.map) o.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
+
+  R3 = { renderer, sc, cam, rootG, floor, slab, sPivot, sFlap, glyphs, chrome, limeSatin, limeM, underM };
+
+  /* ---- ring: an ellipse grown at load (checked every 0.1 s over the whole film) until every glyph stays
+     outside the slab's own box grown by 10% of the slab size in 3D, and outside the slab's silhouette
+     (plus the same 10%) in the picture; glyphs never overlap each other. ---- */
+  {
+    const GAPU = 0.1 * 2.1;
+    RX = RX0; RY = RY0; RZ = RZ0; CALL = CALL_NEW;
+    const pv = new THREE.Vector3();
+    const rect2D = () => ({ L: 1e9, T: 1e9, R: -1e9, B: -1e9 });
+    const addPt = (r, p) => { pv.copy(p).project(cam); const x = (pv.x + 1) / 2 * W, y = (1 - pv.y) / 2 * H; if (x < r.L) r.L = x; if (x > r.R) r.R = x; if (y < r.T) r.T = y; if (y > r.B) r.B = y; };
+    const inv = new THREE.Matrix4(), m4 = new THREE.Matrix4(), v = new THREE.Vector3();
+    const lbox = new THREE.Box3(), tb = new THREE.Box3();
+    const slabParts = [body, tm, sFlap];
+    slabParts.forEach(m => m.geometry.computeBoundingBox());
+    const sample = (mesh, n) => { const p = mesh.geometry.attributes.position, st = Math.max(1, Math.floor(p.count / n)), out = []; for (let i = 0; i < p.count; i += st) out.push(new THREE.Vector3().fromBufferAttribute(p, i)); return { mesh, out }; };
+    const glyS = glyphs.map(g => [sample(g.main, 400)].concat(g.flap ? [sample(g.flap, 120)] : []));
+    const check3D = () => {
+      for (let t = 0; t <= LEN + 1e-6; t += 0.1) {
+        update3D(t); rootG.updateMatrixWorld(true);
+        inv.copy(slab.matrixWorld).invert();
+        lbox.makeEmpty();
+        slabParts.forEach(m => { m4.multiplyMatrices(inv, m.matrixWorld); tb.copy(m.geometry.boundingBox).applyMatrix4(m4); lbox.union(tb); });
+        lbox.expandByScalar(GAPU);
+        for (let i = 0; i < glyphs.length; i++) for (const s of glyS[i]) {
+          m4.multiplyMatrices(inv, s.mesh.matrixWorld);
+          for (const p of s.out) { v.copy(p).applyMatrix4(m4); if (lbox.containsPoint(v)) return { ok: false, kind: 'slab', i, t }; }
+        }
+        /* in the picture: slab silhouette (its box corners) grown by 10% of its height vs every glyph */
+        cam.updateMatrixWorld(true);
+        const sr = rect2D();
+        slabParts.forEach(m => {
+          const bb = m.geometry.boundingBox;
+          for (let c = 0; c < 8; c++) addPt(sr, v.set(c & 1 ? bb.max.x : bb.min.x, c & 2 ? bb.max.y : bb.min.y, c & 4 ? bb.max.z : bb.min.z).applyMatrix4(m.matrixWorld));
+        });
+        const gp = (sr.B - sr.T) * 0.1;
+        sr.L -= gp; sr.R += gp; sr.T -= gp; sr.B += gp;
+        for (let i = 0; i < glyphs.length; i++) {
+          const gr = rect2D();
+          for (const s of glyS[i]) for (const p of s.out) addPt(gr, v.copy(p).applyMatrix4(s.mesh.matrixWorld));
+          if (gr.L < sr.R && gr.R > sr.L && gr.T < sr.B && gr.B > sr.T) return { ok: false, kind: 'slab', i, t };
+        }
+        const gb = glyphs.map(g => new THREE.Box3().setFromObject(g.grp));
+        for (let i = 0; i < gb.length; i++) for (let j = i + 1; j < gb.length; j++) if (gb[i].intersectsBox(gb[j])) return { ok: false, kind: 'pair', i, j, t };
+      }
+      return { ok: true };
+    };
+    R3.check3D = check3D;
+    let res = null;
+    for (let it = 0; it < 200; it++) {
+      res = check3D(); if (res.ok) break;
+      if (res.kind === 'slab') {
+        const p = glyphs[res.i].grp.position;
+        if (Math.abs(p.x) / RX > Math.abs(p.y) / RY) { RX *= 1.04; RZ *= 1.04; } else RY *= 1.04;
+      } else { RX *= 1.03; RZ *= 1.03; }
+    }
+    if (!res.ok) console.warn('[tilvo] ring clearance not reached', res);
+
+    /* camera: the layout's own placement (LAY), pulled back as far as the ring grew, then the group is lifted
+       by 10% of the frame height (and set to 90% in 1:1 / 16:9). The measured bounds over the whole film
+       (push-in included) are then kept 6% inside the frame and clear of the copy and wordmark. */
+    const slabF = [sample(body, 1500), sample(sFlap, 600), sample(tm, 600)];
+    const glyF = glyphs.map(g => [sample(g.main, 1500)].concat(g.flap ? [sample(g.flap, 400)] : []));
+    const bounds = () => {
+      let L = 1e9, T = 1e9, Rr = -1e9, B = -1e9, minY = 1e9;
+      for (let t = 0; t <= LEN + 1e-6; t += 0.1) {
+        update3D(t); rootG.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+        minY = Math.min(minY, new THREE.Box3().setFromObject(slab).min.y);
+        glyphs.forEach(g => { minY = Math.min(minY, new THREE.Box3().setFromObject(g.grp).min.y); });
+        for (const sets of [slabF, ...glyF]) for (const s of sets) for (const p of s.out) {
+          v.copy(p).applyMatrix4(s.mesh.matrixWorld).project(cam);
+          const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+          if (x < L) L = x; if (x > Rr) Rr = x; if (y < T) T = y; if (y > B) B = y;
+        }
+      }
+      return { L, T, R: Rr, B, minY };
+    };
+    const mX = W * 0.06, mY = H * 0.06;
+    let rx0, rx1, ry0, ry1;
+    if (PORTRAIT) {
+      const half = Math.min(AXIS - mX, W - mX - AXIS);
+      rx0 = AXIS - half; rx1 = AXIS + half;
+      const markTop = H - parseFloat(mark.style.bottom) - TYPE.mark;
+      ry0 = Math.max(mY, BAND.top + BAND.height + H * 0.02); ry1 = Math.min(H - mY, markTop - H * 0.02);
+    } else {
+      const colEnd = BAND.x + BAND.width + W * 0.03;
+      rx0 = WIDE ? Math.max(W * 0.5, colEnd) : colEnd; rx1 = W - mX; ry0 = mY; ry1 = H - mY;
+      if (RTL) { const a = W - rx1, b = W - rx0; rx0 = a; rx1 = b; }
+    }
+    const ppuMax = LAY.ppu * GSCALE;
+    LAY.ppu = ppuMax * (RX0 + 0.6) / (RX + 0.6);
+    LAY.hy -= LIFT * H;
+    setCam();
+    let fin = null;
+    for (let it = 0; it < 8; it++) {
+      fin = bounds();
+      /* shrink about the group's centre only if it is larger than the region */
+      const need = Math.min((rx1 - rx0) / (fin.R - fin.L), (ry1 - ry0) / (fin.B - fin.T)) * 0.995;
+      const s = Math.min(1, need);
+      const nL = LAY.hx + s * (fin.L - LAY.hx), nR = LAY.hx + s * (fin.R - LAY.hx);
+      const nT = LAY.hy + s * (fin.T - LAY.hy), nB = LAY.hy + s * (fin.B - LAY.hy);
+      let dx = 0, dy = 0;
+      if (nL < rx0) dx = rx0 - nL; else if (nR > rx1) dx = rx1 - nR;
+      if (nT < ry0) dy = ry0 - nT; else if (nB > ry1) dy = ry1 - nB;
+      LAY.ppu *= s; LAY.hx += dx; LAY.hy += dy;
+      setCam();
+      if (Math.abs(s - 1) < 0.002 && Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) break;
+    }
+    fin = bounds();
+    stage.style.setProperty('--hx', LAY.hx + 'px'); stage.style.setProperty('--hy', LAY.hy + 'px');
+    FLOOR_Y = fin.minY - 0.14; floor.position.y = FLOOR_Y;
+    if (fin.L < rx0 - 1 || fin.R > rx1 + 1 || fin.T < ry0 - 1 || fin.B > ry1 + 1) console.warn('[tilvo] group exceeds fit region', fin.L, fin.T, fin.R, fin.B);
+    console.info('[tilvo] ring rx=' + RX.toFixed(3) + ' ry=' + RY.toFixed(3) + ' rz=' + RZ.toFixed(3) + ' push=' + PUSH.toFixed(2) + ' glyph h/slab=' + glyphs.map(g => (g.base * g.hU / 2.1).toFixed(2)).join('/') +
+      ' slab=' + (LAY.ppu * 2.1 / SHORT * 100).toFixed(1) + '% short side, bounds ' + [fin.L, fin.T, fin.R, fin.B].map(Math.round).join(',') + ' clear=' + res.ok);
+  }
+
+  /* lime check: render the slab alone, read its flat face and set the neutral exposure uK so the face
+     matches the end-card lime #C8F135 (200,241,53). The material colour itself stays #C8F135. */
+  {
+    update3D(0); glyphs.forEach(g => { g.grp.visible = false; });
+    rootG.updateMatrixWorld(true);
+    const gl = renderer.getContext(), px = new Uint8Array(4 * 25);
+    const toLin = x => { x /= 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    const TG = toLin(241);
+    const spots = [[-176, -4], [-160, 120], [-120, -150], [150, -170]];
+    const read = (lx, ly) => {
+      const pW = new THREE.Vector3(lx, ly, slabFront).applyMatrix4(sIn.matrixWorld).project(cam);
+      const sx = Math.round((pW.x + 1) / 2 * W * pr), sy = Math.round((pW.y + 1) / 2 * H * pr);
+      renderer.render(sc, cam);
+      gl.readPixels(sx - 2, sy - 2, 5, 5, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      const c = [0, 0, 0, 0]; for (let i = 0; i < 25; i++) for (let j = 0; j < 4; j++) c[j] += px[i * 4 + j] / 25;
+      return c;
+    };
+    let spot = null;
+    for (const s of spots) { if (read(s[0], s[1])[3] > 240) { spot = s; break; } }
+    if (!spot) console.warn('[tilvo] lime check missed the slab face');
+    else {
+      let c = read(spot[0], spot[1]);
+      for (let it = 0; it < 10; it++) {
+        const mx = Math.max(c[0], c[1]);
+        if (mx >= 252) uK.value *= 0.6;
+        else { if (Math.abs(c[1] - 241) <= 1.5) break; uK.value *= TG / Math.max(1e-4, toLin(c[1])); }
+        uK.value = Math.min(4, Math.max(0.05, uK.value));
+        c = read(spot[0], spot[1]);
+      }
+      const dE = Math.hypot(c[0] - 200, c[1] - 241, c[2] - 53);
+      (dE > 12 ? console.warn : console.info)('[tilvo] slab face rgb(' + c.slice(0, 3).map(Math.round).join(',') + ') vs end card rgb(200,241,53), dist ' + dE.toFixed(1) + ', uK ' + uK.value.toFixed(3));
+    }
+    glyphs.forEach(g => { g.grp.visible = true; });
+  }
+
+  const fp = new THREE.Vector3(0, FLOOR_Y, 0).project(cam);
+  const fy = (1 - fp.y) / 2 * H;
+  /* faint mirror: fades out within ~1 unit below the floor line and always before the bottom edge */
+  const fEnd = Math.min(fy + LAY.ppu * 1.1, H * 0.97);
+  const fMid = fy + Math.max(4, (fEnd - fy) * 0.45);
+  const mk = `linear-gradient(180deg,rgba(0,0,0,0) ${fy - 4}px,#000 ${fy + Math.max(2, (fEnd - fy) * 0.1)}px,rgba(0,0,0,.45) ${fMid}px,rgba(0,0,0,0) ${fEnd}px)`;
+  rc.style.webkitMaskImage = mk; rc.style.maskImage = mk;
+
+  /* one soft contact shadow under the whole group */
+  const sh = document.querySelector('.floorshade');
+  const swid = 2 * (RX + 0.5) * LAY.ppu * 0.92, shgt = swid * 0.15;
+  sh.style.width = swid + 'px'; sh.style.height = shgt + 'px';
+  sh.style.left = (LAY.hx - swid / 2) + 'px'; sh.style.top = (fy - shgt * 0.55) + 'px';
+}
+
+function update3D(t) {
+  const { cam, slab, sPivot, sFlap, glyphs, chrome, limeSatin, limeM, underM } = R3;
+  const R = ringR(t), A = yawAmp(t);
+  glyphs.forEach((g, i) => {
+    const th = normTh(g.slot + R);
+    const cw = callW(i, t), c = cw[0], f = cw[1];
+    const thc = th + (90 - th) * c, r = thc * DEG;
+    g.grp.position.set(RX * Math.cos(r) + CALL.dx * c, -RY * Math.sin(r) + CALL.dy * c, RZ * Math.sin(r) + PUSH * f);
+    g.grp.rotation.set(4 * DEG, (-A * Math.cos(r) * (1 - c) + c * cw[2]) * DEG, 0);
+    g.grp.scale.setScalar(g.base * (1 + CALL.s * c));
+    if (g.pivot) applyFold(g.pivot, g.flap, foldCurve((t - (FOLD0 + g.order * 0.09)) / 0.4), 0.45, chrome, limeSatin);
+  });
+  applyFold(sPivot, sFlap, foldCurve((t - SLAB_FOLD) / 0.45), 0.07, limeM, underM);
+  /* the slab's gentle turn: one constant speed from 0 to the end (−12° → −4°) */
+  slab.rotation.y = (-12 + 8 * (t / LEN)) * DEG;
+  cam.zoom = w3 ? 1 + 0.06 * eIO((t - w3.start) / Math.max(0.5, w3.end - w3.start)) : 1;
+  cam.updateProjectionMatrix();
+}
+
+function draw3D(t) {
+  if (!R3) return;
+  const { renderer, sc, cam, rootG, floor } = R3;
+  update3D(t);
+  rootG.scale.y = -1; rootG.position.y = 2 * FLOOR_Y; floor.visible = false;
+  renderer.render(sc, cam);
+  rctx.clearRect(0, 0, rc.width, rc.height);
+  rctx.drawImage(renderer.domElement, 0, 0, rc.width, rc.height);
+  rootG.scale.y = 1; rootG.position.y = 0; floor.visible = true;
+  renderer.render(sc, cam);
+}
+
+function checkOverlaps() {
+  if (!R3.check3D) return;
+  const r = R3.check3D();
+  if (!r.ok) console.warn('[tilvo] 3D clearance fails', r);
+}
+
+/* ---------- timeline ---------- */
+const tl = gsap.timeline({ paused: true });
+const REVEAL = (lis, at, dur) => {
+  tl.set(lis, { opacity: 1 }, at);
+  tl.fromTo(lis, { yPercent: 105 }, { yPercent: 0, duration: dur || 0.6, ease: 'expo.out', stagger: 0.07, immediateRender: false }, at);
+};
+const HIDE = (lis, at, dur) => {
+  const d = dur || 0.4;
+  tl.fromTo(lis, { yPercent: 0 }, { yPercent: -105, duration: d, ease: 'power2.in', stagger: 0.04, immediateRender: false }, at);
+  tl.set(lis, { opacity: 0 }, at + d + 0.04 * (lis.length - 1) + 0.01);
+};
+const isLast = win => CUT.scenes.indexOf(win) === CUT.scenes.length - 1;
+
+const SCENES = {
+  s1: (tl_, win, lines) => {
+    const keys = lines.filter(k => HL[k]);
+    const all = [];
+    keys.forEach((k, i) => {
+      const lis = HL[k].lis; all.push(...lis);
+      if (i === 0) {
+        if (win.start < 0.05) gsap.set(lis, { opacity: 1, yPercent: 0 });
+        else REVEAL(lis, win.start + 0.05);
+      } else REVEAL(lis, Math.max(win.start + 0.6, tH), 0.6);
+    });
+    /* hook lines wipe out through their masks and are fully gone before the pill draws in */
+    if (all.length && !isLast(win)) { HIDE(all, win.end - 0.45, 0.35); HOOK_OUT = win.end - 0.45 + 0.35 + 0.04 * (all.length - 1) + 0.02; }
+  },
+  s2: (tl_, win, lines) => {
+    tl.fromTo(stage, { '--glowA': 0.26 }, { '--glowA': 0.62, duration: 0.9, ease: 'power2.inOut', immediateRender: false }, FOLD0 + 0.25);
+    if (!lines.includes('l1') || !PILL) return;
+    const at = Math.max(win.start + 0.05, HOOK_OUT + 0.03);
+    /* the pill arrives whole (no lime bar sweeping across during the line change) */
+    tl.fromTo(PILL.wrap, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power1.out', immediateRender: false }, at);
+    tl.fromTo(PILL.wrap, { scale: 0.92 }, { scale: 1, duration: 0.5, ease: 'back.out(1.7)', immediateRender: false }, at);
+    tl.fromTo(PILL.dot, { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(1.8)', immediateRender: false }, at + 0.05);
+    /* the text is part of the pill: it appears with the plate, never an empty lime capsule */
+    tl.set(PILL.lis, { opacity: 1, yPercent: 0 }, at);
+    tl.fromTo(PILL.wrap, { '--pc': 0 }, { '--pc': PILL.pc, duration: 0.32, ease: 'power3.out', immediateRender: false }, at + 0.62);
+    if (!isLast(win)) tl.fromTo(PILL.wrap, { y: 0, opacity: 1 }, { y: -24, opacity: 0, duration: 0.35, ease: 'power2.in', immediateRender: false }, win.end - 0.3);
+  },
+  s3: (tl_, win, lines) => {
+    const hasA = lines.includes('a1') && A1, hasC = lines.includes('cta') && CTA;
+    if (hasA) REVEAL(A1.lis, win.start + 0.08, 0.6);
+    const tf = Math.max(win.start + 1.0, win.end - 1.9);
+    tl.fromTo(EC, { '--p': 0 }, { '--p': 130, duration: 0.45, ease: 'power2.inOut', immediateRender: false }, tf);
+    if (hasA) tl.fromTo(A1.el, { x: 0, y: 0, scale: 1 }, { x: A1.dx, y: A1.dy, scale: A1.s, duration: 0.5, ease: 'power3.inOut', immediateRender: false }, tf + 0.1);
+    tl.fromTo(WM, { y: S * 3, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, tf + 0.2);
+    if (hasC) {
+      tl.fromTo(CTA.plate, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power3.out', immediateRender: false }, tf + 0.25);
+      REVEAL(CTA.lis, tf + 0.35, 0.45);
+    }
+    tl.fromTo(EC, { '--fc': 0 }, { '--fc': FC, duration: 0.35, ease: 'back.out(1.4)', immediateRender: false }, tf + 0.4);
+  }
+};
+
+let READY = false;
+window.renderFrame = function (t) {
+  if (!READY) return;
+  const tt = Math.min(Math.max(t, 0), LEN);
+  tl.time(tt);
+  draw3D(tt);
+};
+
+F.setup(async () => {
+  await Promise.all([
+    document.fonts.load('800 116px "Bricolage Grotesque"'),
+    document.fonts.load('600 46px "Inter"')
+  ]);
+  await document.fonts.ready;
+  buildCopy();
+
+  gsap.set(document.querySelectorAll('.li'), { yPercent: 105, opacity: 0 });
+  if (PILL) gsap.set(PILL.dot, { scale: 0 });
+  if (CTA) gsap.set(CTA.plate, { scaleX: 0 });
+  if (A1) gsap.set(A1.el, { transformOrigin: A1.origin, x: 0, y: 0, scale: 1 });
+  gsap.set(WM, { opacity: 0 });
+
+  try { await build3D(); } catch (err) { console.error(err); }
+
+  CUT.scenes.forEach(win => { const b = SCENES[win.id]; if (b) b(tl, win, win.lines); });
+  tl.set({}, {}, LEN);
+
+  if (R3) { try { checkOverlaps(); } catch (err) { console.error(err); } }
+  READY = true;
+  window.renderFrame(0);
+});
+</script>
+<script>(function controllerV2() {
+  const F = window.FORMA, isStatic = F.stage === 'preview' || F.kind === 'poster';
+  if (isStatic) {
+    const send = () => {
+      try {
+        parent.postMessage({type:'forma:time', t:0, duration:0, playing:false, timeline:false, static:true, format:F.format, lang:F.lang, scene:F.scene}, '*');
+      } catch {}
+    };
+    const draw = () => { try { window.renderFrame?.(0); } catch (e) { console.error(e); } send(); };
+    addEventListener('message', e => {
+      if (e.source !== parent || !e.data) return;
+      if (e.data.type === 'forma:hello') send();
+    });
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+    Promise.all([loaded, document.fonts.ready])
+      .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+      .catch(e => console.error(e))
+      .then(() => { F.playing = false; draw(); });
+    return;
+  }
+
+  const D = F.length, params = new URLSearchParams(location.search);
+  let t = Math.max(0, Math.min(D, Number(params.get('t')) || 0)), playing = !params.has('paused'), last = null, started = false;
+  const send = () => {
+    try {
+      parent.postMessage({type:'forma:time', t, duration:D, playing, timeline:typeof window.renderFrame === 'function', format:F.format, lang:F.lang, length:D}, '*');
+    } catch {}
+  };
+  const draw = () => { try { window.renderFrame?.(t); } catch (e) { console.error(e); } send(); };
+  function tick(now) {
+    if (!playing) return;
+    if (last !== null) t = Math.min(D, t + (now - last) / 1000);
+    last = now;
+    draw();
+    if (t >= D) { playing = F.playing = false; send(); return; }
+    requestAnimationFrame(tick);
+  }
+  function play() { if (!started) return; if (t >= D) t = 0; playing = F.playing = true; last = null; requestAnimationFrame(tick); }
+  function pause() { playing = F.playing = false; draw(); }
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data) return;
+    const m = e.data;
+    if (m.type === 'forma:play') play();
+    if (m.type === 'forma:pause') pause();
+    if (m.type === 'forma:seek') { t = Math.max(0, Math.min(D, Number(m.t) || 0)); if (!playing) draw(); }
+    if (m.type === 'forma:hello') send();
+  });
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+  Promise.all([loaded, document.fonts.ready])
+    .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+    .catch(e => console.error(e))
+    .then(() => { started = true; F.playing = playing; draw(); if (playing) play(); });
+})()</script></body>
+</html>

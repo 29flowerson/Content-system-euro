@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html>
+<head><script>(function(){var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1)),m=q.get('mode');if(!m)return;
+var C={"plate":["#plate","#peel"],"off":["#plate","#peel"],"under":["#plate","#end"]};window.__labMode=m;
+if(location.protocol==='file:'){Object.defineProperty(HTMLImageElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});Object.defineProperty(HTMLMediaElement.prototype,'crossOrigin',{set:function(){},get:function(){return null},configurable:true});var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(String(n).toLowerCase()==='crossorigin')return;return sa.call(this,n,v)};var unc=function(){[].forEach.call(document.querySelectorAll('[crossorigin]'),function(e){e.removeAttribute('crossorigin')})};document.addEventListener('DOMContentLoaded',unc);new MutationObserver(unc).observe(document.documentElement,{childList:true,subtree:true});}var st=document.createElement('style');
+st.textContent='.lab-off{opacity:0!important}'+(m==='layer'&&!C.opaque?['html','body','#stage','#frame'].concat(C.clear||[]).join(',')+'{background:transparent!important}':'');document.head.appendChild(st);
+function isPlate(el){return C.plate.some(function(s){return el.matches(s)})}
+function mark(){if(m==='plate'){var p=document.querySelector(C.plate[0]);if(!p)return;var par=p.parentElement;
+  [].forEach.call(par.children,function(ch){if(!isPlate(ch)&&ch.tagName!=='SCRIPT'&&ch.tagName!=='STYLE')ch.classList.add('lab-off')});
+  (C.plateOff||[]).forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}
+ else{C.off.forEach(function(s){[].forEach.call(document.querySelectorAll(s),function(e){e.classList.add('lab-off')})});}}
+document.addEventListener('DOMContentLoaded',function(){mark();new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});
+ if(m==='layer'&&C.under){var P=document.querySelector(C.under[0]),E=document.querySelector(C.under[1]);if(P&&E){var sync=function(){var s=P.style;if(s.visibility==='hidden'){E.style.clipPath='none';E.style.visibility='visible';return;}var cp=s.clipPath||'';var mm=cp.match(/polygon((.*))/);if(!mm){E.style.visibility='hidden';return;}E.style.visibility='visible';var W=E.clientWidth,H=E.clientHeight;var d='M0 0H'+W+'V'+H+'H0Z M'+mm[1].split(',').map(function(q){return q.trim().replace(/px/g,'');}).join(' L')+' Z';E.style.clipPath='path(evenodd, "'+d+'")';};new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['style']});sync();}}
+ if(m==='layer'){var t=setInterval(function(){if(window.FORMA){window.FORMA.syncVideo=function(v){if(v&&!v.paused)v.pause()};}},50);setTimeout(function(){clearInterval(t)},20000);
+  var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'play');HTMLMediaElement.prototype.play=function(){return Promise.resolve()};}});})();</script><script>try{Object.defineProperty(window,'devicePixelRatio',{get:()=>1,configurable:true})}catch(e){}</script><script>(function(){try{var q=new URLSearchParams((location.search||'')+'&'+location.hash.slice(1));var pr=Number(q.get('pr'))||1;var tier=pr<=.6?'.half':pr<.95?'.m':'';var LAYER=/(^|[&#?])mode=layer/.test(location.search+'&'+location.hash);
+var B=null;try{B=parent.__labBlobs||null}catch(e){}
+var fix=function(u){if(LAYER&&typeof u==='string'&&/\.mp4($|[?#])/.test(u))return new URL('../../blank.mp4',location.href).href;if(typeof u!=='string'||!/\.mp4($|[?#])/.test(u)||/\.(half|m)\.mp4/.test(u)||/^blob:/.test(u))return u;var t=u.replace(/\.mp4/,tier+'.mp4');if(B){var abs=new URL(t,location.href).href;if(B[abs])return B[abs];}return t};
+var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{get:function(){return d.get.call(this)},set:function(u){d.set.call(this,fix(u))},configurable:true});
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==='src'&&(this.tagName==='VIDEO'||this.tagName==='SOURCE'))v=fix(v);return sa.call(this,n,v)};
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==='VIDEO'||n.tagName==='SOURCE'){var a=n.getAttribute('src');if(a&&fix(a)!==a)sa.call(n,'src',fix(a));}})})}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script><script>(function(){var h=location.hash.slice(1);if(h){try{history.replaceState(null,'',location.pathname+'?'+h)}catch(e){}}})();</script><script>(function runtimeV2(resolveFn, data) {
+  const params = new URLSearchParams(location.search);
+  const state = resolveFn(params, data);
+  const short = state.short, long = state.long, safe = state.safe;
+  const root = document.documentElement;
+  root.lang = state.lang;
+  root.dir = state.dir;
+  root.dataset.format = state.format;
+  root.dataset.orientation = state.orientation;
+  root.dataset.kind = state.kind;
+  root.dataset.stage = state.stage;
+  root.dataset.lang = state.lang;
+  const vars = {
+    '--w': state.width + 'px',
+    '--h': state.height + 'px',
+    '--s': short / 100 + 'px',
+    '--l': long / 100 + 'px',
+    '--safe-top': safe.top + 'px',
+    '--safe-bottom': safe.bottom + 'px',
+    '--safe-left': safe.left + 'px',
+    '--safe-right': safe.right + 'px',
+  };
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
+  // The page runs in an opaque sandbox origin: a picture or clip loaded without CORS taints any canvas or WebGL that
+  // reads it (empty 3D, green keying). Everything the creative makes in code asks for CORS; the server allows it.
+  const NativeImage = window.Image;
+  if (typeof NativeImage === 'function') {
+    window.Image = function Image(w, h) { const img = new NativeImage(w, h); img.crossOrigin = 'anonymous'; return img; };
+    window.Image.prototype = NativeImage.prototype;
+  }
+  if (typeof Document !== 'undefined' && Document.prototype?.createElement) {
+    const createElement = Document.prototype.createElement;
+    Document.prototype.createElement = function (name, options) {
+      const el = createElement.call(this, name, options);
+      if (/^(img|video|audio)$/i.test(String(name))) el.crossOrigin = 'anonymous';
+      return el;
+    };
+  }
+  // Pixel density for WebGL and canvas: ?pr= when Forma asks; otherwise 2 on a real GPU (smooth edges), 1 on the
+  // software renderer of headless review (four times fewer pixels), and never past 4096 px on the long side.
+  let pixelRatio = null;
+  const findPixelRatio = () => {
+    const asked = Number(params.get('pr'));
+    let pr = asked > 0 ? asked : 2;
+    if (!(asked > 0)) {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+        if (!gl || /swiftshader|llvmpipe|software/i.test(name)) pr = 1;
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      } catch { pr = 1; }
+    }
+    return Math.max(1, Math.min(pr, 4096 / Math.max(state.width, state.height)));
+  };
+  const setups = [];
+  const pendingScreens = [];
+  // ---- screens in clips: FORMA.screen(video, ui, {offset}) ----
+  // Normal: the clip baked with this interface for this language plays instead (assets/screens/<rev>.json lists them).
+  // No bake: the interface is pinned live to the track (<clip>.track.json), without occlusion, and the console says so.
+  // ?bake=<clip>: Forma's bake renders only that interface, flat, frame by frame (FORMA._bakeFrame). ?bake=list lists them.
+  // ?debug=track: the track's corners are drawn over the clip.
+  const bakeParam = params.get('bake'), debugTrack = params.get('debug') === 'track';
+  const clipKey = src => String(src || '').split(/[?#]/)[0].replace(/^\.\//, '').replace(/^.*\/p\/[^/]+\//, '');
+  const revName = (String(location.pathname || '').split('/').pop() || '').replace(/\.html$/, '');
+  let manifest = null;
+  const loadManifest = () => manifest || (manifest = fetch('assets/screens/' + encodeURIComponent(revName) + '.json', {cache: 'no-store'})
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  const screens = [];
+  const screenOf = new Map();   // video → screen
+  // Maps a point in a picture's own pixels to CSS px in its offsetParent, honouring object-fit and object-position.
+  const mapper = (el, nw, nh) => {
+    const bw = el.clientWidth, bh = el.clientHeight, cs = getComputedStyle(el), fit = cs.objectFit;
+    let sx = bw / nw, sy = bh / nh;
+    if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+    else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+    else if (fit === 'none') sx = sy = 1;
+    const pos = cs.objectPosition.split(' ');
+    const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+    const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+    return ([x, y]) => [el.offsetLeft + ox + x * sx, el.offsetTop + oy + y * sy];
+  };
+  const quadAt = (track, t) => {
+    const f = track.frames, x = Math.max(0, Math.min(f.length - 1, t * track.source.fps)), i = Math.floor(x), j = Math.min(f.length - 1, i + 1), k = x - i;
+    const a = f[i], b = f[j];
+    if (!a.q && !b.q) return null;
+    if (!a.q || !b.q) { const c = a.q ? a : b; return {q: c.q, v: c.v}; }
+    return {q: a.q.map((p, n) => [p[0] + (b.q[n][0] - p[0]) * k, p[1] + (b.q[n][1] - p[1]) * k]), v: a.v + (b.v - a.v) * k};
+  };
+  const drawScreen = (sc, clipTime) => {
+    if (!sc.track) return;
+    const at = quadAt(sc.track, clipTime);
+    const map = mapper(sc.video, sc.track.source.width, sc.track.source.height);
+    if (sc.mode === 'live') {
+      if (!at || at.v <= 0.01) { sc.ui.style.opacity = '0'; }
+      else {
+        const [tl, tr, br, bl] = at.q.map(map);
+        window.FORMA.pin(sc.ui, {tl, tr, br, bl});
+        sc.ui.style.opacity = String(at.v);
+      }
+    }
+    if (sc.overlay) {
+      const poly = sc.overlay.firstChild;
+      poly.setAttribute('points', at ? at.q.map(map).map(p => p.join(',')).join(' ') : '');
+      poly.setAttribute('stroke', at && at.v > 0.5 ? '#ff00d4' : '#ffb000');
+    }
+  };
+  window.FORMA = {
+    ...state,
+    get pixelRatio() { if (pixelRatio === null) pixelRatio = findPixelRatio(); return pixelRatio; },
+    get screens() { return screens.map(sc => ({clip: sc.clip, size: sc.size, offset: sc.offset, mode: sc.mode, surface: sc.surface})); },
+    // Puts an interface on the green screen inside a clip. Call it in FORMA.setup with the <video> and the element
+    // that holds the interface (data-forma-screen, data-size="1440x900": the screen's own pixels). offset: when the
+    // clip starts on the timeline, as in FORMA.syncVideo. Keep calling FORMA.syncVideo(video, t, offset) every frame.
+    // surface: 'screen' (a display: lit, the clear parts dark) or 'print' (paper, a sign, packaging, an imprint: the
+    // clear parts take the material around it and the interface lands as ink).
+    screen(video, ui, {offset = 0, surface = 'screen'} = {}) {
+      if (!video || !ui) { console.error('FORMA.screen: needs the <video> and the interface element'); return Promise.resolve(null); }
+      const clip = clipKey(video.getAttribute('src') || video.currentSrc);
+      const [w, h] = String(ui.dataset.size || '1280x800').split('x').map(Number);
+      const sc = {video, ui, clip, offset: Number(offset) || 0, size: [w > 0 ? w : 1280, h > 0 ? h : 800], surface: surface === 'print' ? 'print' : 'screen', mode: 'pending', track: null, overlay: null};
+      screens.push(sc);
+      screenOf.set(video, sc);
+      ui.dataset.formaScreen = ui.dataset.formaScreen || clip;
+      if (bakeParam) {
+        sc.mode = 'bake';
+        if (bakeParam === clip) {
+          ui.setAttribute('data-forma-baking', '');
+          document.documentElement.classList.add('forma-bake');
+          const css = document.createElement('style');
+          css.textContent = 'html.forma-bake,html.forma-bake body{background:transparent!important}html.forma-bake body *{visibility:hidden!important;animation-play-state:paused!important}'
+            + 'html.forma-bake [data-forma-baking],html.forma-bake [data-forma-baking] *{visibility:visible!important}'
+            // a parent that fades, moves or clips the interface on the timeline must not do it to the flat bake
+            + 'html.forma-bake body *:has([data-forma-baking]){opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;mask:none!important;contain:none!important;will-change:auto!important;perspective:none!important;backdrop-filter:none!important}'
+            + 'html.forma-bake [data-forma-baking]{position:fixed!important;left:0!important;top:0!important;width:' + sc.size[0] + 'px!important;height:' + sc.size[1] + 'px!important;transform:none!important;opacity:1!important;display:block!important;margin:0!important;z-index:2147483647!important}';
+          document.head.append(css);
+        }
+        return Promise.resolve(sc);
+      }
+      const ready = (async () => {
+        const list = await loadManifest();
+        const baked = list?.clips?.[clip]?.[state.lang];
+        if (baked) {
+          sc.mode = 'baked';
+          ui.style.display = 'none';
+          video.crossOrigin = 'anonymous';
+          video.src = baked;
+          video.load();
+          await new Promise(r => { if (video.readyState >= 1) r(); else { video.addEventListener('loadedmetadata', r, {once: true}); video.addEventListener('error', r, {once: true}); setTimeout(r, 20000); } });
+        }
+        if (sc.mode !== 'baked' || debugTrack) {
+          try {
+            const r = await fetch(clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json', {cache: 'no-store'});
+            if (r.ok) sc.track = await r.json();
+          } catch {}
+        }
+        if (sc.mode !== 'baked') {
+          if (sc.track?.found) {
+            sc.mode = 'live';
+            const box = video.offsetParent || document.body;
+            if (ui.parentElement !== box) box.append(ui);
+            ui.style.width = sc.size[0] + 'px'; ui.style.height = sc.size[1] + 'px';
+            ui.style.zIndex = ui.style.zIndex || '1';
+            console.warn('FORMA.screen: no baked clip for ' + clip + ' (' + state.lang + '): the interface is pinned live, without occlusion.');
+          } else {
+            sc.mode = 'missing';
+            ui.style.display = 'none';
+            console.error('FORMA.screen: ' + clip + ' has no screen track (' + clip.replace(/\.[a-z0-9]+$/i, '') + '.track.json). Track it with the track_screen tool.');
+          }
+        }
+        if (debugTrack && sc.track) {
+          const box = video.offsetParent || document.body;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('style', 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483646;overflow:visible');
+          const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          poly.setAttribute('fill', 'none'); poly.setAttribute('stroke-width', '3');
+          svg.append(poly);
+          box.append(svg);
+          sc.overlay = svg;
+        }
+        return sc;
+      })();
+      pendingScreens.push(ready);
+      return ready;
+    },
+    // The bake: one flat frame of the interface at clip time tau (renderFrame at offset + tau).
+    _bakeFrame(tau) {
+      const sc = screens.find(x => x.clip === bakeParam);
+      window.FORMA.playing = false;
+      try { window.renderFrame?.((sc?.offset || 0) + tau); } catch (e) { console.error(e); }
+      return Boolean(sc);
+    },
+    _screensReady: () => Promise.all(pendingScreens),
+    playing: false,
+    setup(fn) { setups.push(fn); },
+    _setups: setups,
+    fit(el, {max = short * .2, min = short * .03, step = 1} = {}) {
+      if (!el) return 0;
+      const fits = () => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1;
+      let lo = min, hi = max, best = min;
+      el.style.fontSize = hi + 'px';
+      if (fits()) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + 'px';
+        if (fits()) { best = mid; lo = mid; } else hi = mid;
+      }
+      el.style.fontSize = best + 'px';
+      return best;
+    },
+    fitGroup(elements, {max = short * .2, min = short * .03, step = 1} = {}) {
+      const list = Array.from(elements || []).filter(Boolean);
+      if (!list.length) return 0;
+      const fitsAll = size => {
+        for (const el of list) el.style.fontSize = size + 'px';
+        return list.every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+      };
+      let lo = min, hi = max, best = min;
+      if (fitsAll(hi)) return hi;
+      while (hi - lo > step) {
+        const mid = (lo + hi) / 2;
+        if (fitsAll(mid)) { best = mid; lo = mid; } else hi = mid;
+      }
+      for (const el of list) el.style.fontSize = best + 'px';
+      return best;
+    },
+    // Splits an element's text into spans for letter or word animation: {letters, words}. Letters are whole graphemes
+    // (Intl.Segmenter: an umlaut, an accent, an emoji with its marks stay one letter); each word is an unbreakable inline-block, so a
+    // line never breaks inside a word. Scripts whose letters join or combine (Arabic, Hebrew, Indic, Thai) are split
+    // by words only: letters then are the words. Runs once per element (a second call returns the same spans).
+    // Hide letters not yet shown with opacity: accents and umlauts reach above the line, past a parent's overflow clip.
+    letters(el) {
+      if (!el) return {letters: [], words: []};
+      if (el._formaLetters) return el._formaLetters;
+      const text = el.textContent || '';
+      const joined = /[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0EFF\u1000-\u109F\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text);
+      let seg = null;
+      try { seg = new Intl.Segmenter(state.lang || undefined, {granularity: 'grapheme'}); } catch { try { seg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); } catch {} }
+      const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : Array.from(s);
+      const letters = [], words = [];
+      el.textContent = '';
+      for (const part of text.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { el.append(document.createTextNode(part)); continue; }
+        const word = document.createElement('span');
+        word.className = 'forma-word';
+        word.style.cssText = 'display:inline-block;white-space:nowrap';
+        if (joined) { word.textContent = part; letters.push(word); }
+        else for (const g of graphemes(part)) {
+          const l = document.createElement('span');
+          l.className = 'forma-letter';
+          l.style.display = 'inline-block';
+          l.textContent = g;
+          word.append(l);
+          letters.push(l);
+        }
+        el.append(word);
+        words.push(word);
+      }
+      el.setAttribute('aria-label', text.trim());
+      return (el._formaLetters = {letters, words});
+    },
+    syncVideo(video, t, offset = 0) {
+      if (!video) return;
+      video.muted = true; video.playsInline = true;
+      const end = (video.duration || Infinity) - .05;
+      const target = Math.max(0, Math.min(end, t - offset));
+      // Past its end a clip holds its last frame. play() on an ended clip restarts it from 0, the next frame seeks it
+      // back to the end, and a scene longer than its clip flickers between the two (round 9). Paused there too.
+      if (window.FORMA.playing && t >= offset && t - offset < end) {
+        // Lab polish (like the KITE engine on concepts.toggle.studio): a clip plays by itself. Its speed is measured over the
+        // first frames of a scene and then fixed for the whole scene; a held frame pauses at once; a seek happens only on a
+        // real jump (a scene start, replay or switch). Nothing nudges the clip frame by frame, so nothing can shake.
+        const st = video._lab || (video._lab = {now: null, target: null, rate: 0, lock: 0, n: 0, held: false});
+        const now = performance.now() / 1000, dt = st.now === null ? 1 : now - st.now;
+        if (dt > .3) { st.n = 0; st.lock = 0; st.rate = 0; st.held = false; st.now = now; st.target = target; }
+        else if (dt > .008) {
+          const r = (target - st.target) / dt;
+          if (Math.abs(r) > 6) { st.n = 0; st.lock = 0; st.held = false; }                    // a jump: new scene
+          else { st.held = Math.abs(r) < .01; if (!st.held) { st.rate = st.n ? st.rate + (r - st.rate) * .4 : r; st.n++; } }
+          st.now = now; st.target = target;
+        }
+        const drift = target - video.currentTime;
+        if (st.held || video.readyState < 2 || st.n < 1) {
+          st.lock = 0;
+          if (!video.paused) video.pause();
+          if (Math.abs(drift) > .04 && !video.seeking) video.currentTime = target;   // never re-seek a clip still seeking/loading
+        } else {
+          // first 8 frames of a scene: play at the running estimate (and keep the frame exact); then fix the speed
+          const clampR = r => Math.max(.0625, Math.min(4, r));
+          if (!st.lock && st.n >= 8) st.lock = clampR(Math.round(st.rate * 50) / 50);
+          const rate = st.lock || clampR(st.rate);
+          if (Math.abs(drift) > (st.lock ? .35 : .06) && !video.seeking) video.currentTime = target;
+          if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
+          if (video.paused) video.play().catch(() => {});
+        }
+      } else {
+        // Paused (seeking, frame-by-frame review and export): every frame asks for its own moment of the clip.
+        // A coarser threshold skips every other video frame at 30 fps and makes exported clips stutter.
+        if (!video.paused) video.pause();
+        if (Math.abs(video.currentTime - target) > (window.FORMA.playing ? .04 : .001) && !(window.FORMA.playing && video.seeking)) video.currentTime = target;
+      }
+      const sc = screenOf.get(video);
+      if (sc && (sc.mode === 'live' || sc.overlay)) drawScreen(sc, target);
+    },
+    // Pins an element to four points, e.g. the corners of a screen in a picture, with a perspective transform.
+    // The element is absolutely positioned at left:0; top:0 of the same container the points are measured in (CSS px).
+    // quad: {tl:[x,y], tr:[x,y], br:[x,y], bl:[x,y]}. Call it again whenever the points move (it is cheap).
+    pin(el, quad) {
+      if (!el || !quad) return;
+      const w = el.offsetWidth || 1, h = el.offsetHeight || 1;
+      const adj = m => [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]];
+      const mul = (a, b) => { const c = [0,0,0,0,0,0,0,0,0]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) c[3*i+j] += a[3*i+k] * b[3*k+j]; return c; };
+      const mulv = (m, v) => [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+      const basis = p => { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mulv(adj(m), [p[3][0], p[3][1], 1]); return mul(m, [v[0],0,0, 0,v[1],0, 0,0,v[2]]); };
+      const t = mul(basis([quad.tl, quad.tr, quad.bl, quad.br]), adj(basis([[0,0], [w,0], [0,h], [w,h]])));
+      const n = t.map(x => x / t[8]);
+      el.style.position = 'absolute'; el.style.left = '0px'; el.style.top = '0px';
+      el.style.transformOrigin = '0 0';
+      el.style.transform = 'matrix3d(' + [n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, n[8]].join(',') + ')';
+    },
+    // Finds the four corners of a flat key-coloured surface (pure green by default) in a loaded <img> — a screen,
+    // a sign or a sheet the image model was asked to leave in #00FF00 — and returns them as a quad in the CSS px
+    // of the img's offsetParent, ready for FORMA.pin. Honours object-fit (cover, contain, fill) and object-position.
+    // Returns null when no such surface is found. Call it inside FORMA.setup, after the layout of the format is set.
+    findSurface(img, {grow = 1.5} = {}) {
+      if (!img || !img.naturalWidth) return null;
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      const k = Math.min(1, 900 / Math.max(nw, nh));
+      const cw = Math.max(1, Math.round(nw * k)), ch = Math.max(1, Math.round(nh * k));
+      let d;
+      try {
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, cw, ch);
+        d = x.getImageData(0, 0, cw, ch).data;
+      } catch (e) { console.error('FORMA.findSurface: cannot read the image', e); return null; }
+      let tl = null, tr = null, br = null, bl = null, count = 0;
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+        const i = (y * cw + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
+        if (g < 120 || g - Math.max(r, b) < 70) continue;
+        count++;
+        if (!tl || x + y < tl[0] + tl[1]) tl = [x, y];
+        if (!br || x + y > br[0] + br[1]) br = [x, y];
+        if (!tr || x - y > tr[0] - tr[1]) tr = [x, y];
+        if (!bl || x - y < bl[0] - bl[1]) bl = [x, y];
+      }
+      if (count < cw * ch * 0.002) return null;
+      const bw = img.clientWidth, bh = img.clientHeight;
+      const fit = getComputedStyle(img).objectFit;
+      let sx = bw / nw, sy = bh / nh;
+      if (fit === 'cover') sx = sy = Math.max(bw / nw, bh / nh);
+      else if (fit === 'contain' || fit === 'scale-down') sx = sy = Math.min(bw / nw, bh / nh);
+      const pos = getComputedStyle(img).objectPosition.split(' ');
+      const frac = (v, free) => v.endsWith('%') ? parseFloat(v) / 100 * free : v.endsWith('px') ? parseFloat(v) : free / 2;
+      const ox = frac(pos[0] || '50%', bw - nw * sx), oy = frac(pos[1] || pos[0] || '50%', bh - nh * sy);
+      const map = p => [img.offsetLeft + ox + (p[0] + 0.5) / k * sx, img.offsetTop + oy + (p[1] + 0.5) / k * sy];
+      const q = {tl: map(tl), tr: map(tr), br: map(br), bl: map(bl)};
+      const cx = (q.tl[0] + q.tr[0] + q.br[0] + q.bl[0]) / 4, cy = (q.tl[1] + q.tr[1] + q.br[1] + q.bl[1]) / 4;
+      for (const key of ['tl', 'tr', 'br', 'bl']) {
+        const [px, py] = q[key], len = Math.hypot(px - cx, py - cy) || 1;
+        q[key] = [px + (px - cx) / len * grow, py + (py - cy) / len * grow];
+      }
+      return q;
+    },
+    random(seed = 1) {
+      let s = seed >>> 0 || 1;
+      return () => ((s = Math.imul(s ^ s >>> 15, 1 | s), s ^= s + Math.imul(s ^ s >>> 7, 61 | s), (s ^ s >>> 14) >>> 0) / 4294967296);
+    },
+  };
+})(function resolveRuntime(params, data = {}) {
+  const q = typeof params === 'string'
+    ? new URLSearchParams(params)
+    : params && typeof params.get === 'function'
+      ? params
+      : {get: k => (params && Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : null)};
+
+  const fallbackFormats = {
+    '1x1':   {id:'1x1',   label:'1:1',    name:'Post',            w:1080, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '4x5':   {id:'4x5',   label:'4:5',    name:'Feed',            w:1080, h:1350, safe:{top:.05,  bottom:.06,  left:.05, right:.05}},
+    '9x16':  {id:'9x16',  label:'9:16',   name:'Reels / Stories', w:1080, h:1920, safe:{top:.13,  bottom:.20,  left:.06, right:.12}},
+    '16x9':  {id:'16x9',  label:'16:9',   name:'Pre-roll / YouTube', w:1920, h:1080, safe:{top:.06, bottom:.10, left:.05, right:.05}},
+    '5x4':   {id:'5x4',   label:'5:4',    name:'Landscape post',  w:1350, h:1080, safe:{top:.05,  bottom:.05,  left:.05, right:.05}},
+    '191x1': {id:'191x1', label:'1.91:1', name:'Link / Display',  w:1200, h:628,  safe:{top:.06,  bottom:.06,  left:.04, right:.04}},
+  };
+
+  const rawFormats = Array.isArray(data.formats) && data.formats.length ? data.formats : [fallbackFormats['1x1']];
+  const list = rawFormats.map(f => (typeof f === 'string' ? fallbackFormats[f] || fallbackFormats['1x1'] : f));
+  const reqF = q.get('f');
+  const fmt = list.find(f => f.id === reqF) || list[0];
+  const short = Math.min(fmt.w, fmt.h), long = Math.max(fmt.w, fmt.h);
+  const ratio = fmt.w / fmt.h;
+  const orientation = ratio > 1.05 ? 'landscape' : ratio < .95 ? 'portrait' : 'square';
+  const safe = {
+    top: Math.round(fmt.safe.top * fmt.h),
+    bottom: Math.round(fmt.safe.bottom * fmt.h),
+    left: Math.round(fmt.safe.left * fmt.w),
+    right: Math.round(fmt.safe.right * fmt.w),
+  };
+
+  const sc = data.scenario || null;
+  const stage = data.stage || 'final';
+  const kind = data.kind || sc?.kind || 'multi';
+
+  const rawLangs = Array.isArray(data.langs) && data.langs.length
+    ? data.langs
+    : Array.isArray(sc?.languages) && sc.languages.length
+      ? sc.languages
+      : ['en'];
+  const langs = rawLangs.map(l => (typeof l === 'string' ? l : l.code));
+  const reqL = q.get('l');
+  const lang = langs.includes(reqL) ? reqL : langs[0];
+  const dir = /^(ar|he|fa|ur)(-|$)/i.test(lang) ? 'rtl' : 'ltr';
+
+  const rawLines = sc?.lines || {};
+  const neverHide = {hook: true, offer: true, cta: true};
+  const isHidden = key => {
+    const ln = rawLines[key];
+    if (!ln) return true;
+    if (neverHide[ln.role]) return false;
+    return Array.isArray(ln.hideIn) && ln.hideIn.includes(fmt.id);
+  };
+
+  const copy = {};
+  const lines = {};
+  for (const [key, ln] of Object.entries(rawLines)) {
+    lines[key] = {role: ln.role, scene: ln.scene};
+    if (!isHidden(key)) {
+      copy[key] = ln.text?.[lang] ?? ln.text?.[langs[0]] ?? '';
+    }
+  }
+
+  const scenes = (sc?.scenes || []).map(s => ({
+    id: s.id,
+    beat: s.beat,
+    lines: (s.lines || []).filter(k => !isHidden(k)),
+  }));
+
+  let scene = null;
+  if (stage === 'preview') {
+    const reqScene = q.get('scene');
+    scene = scenes.some(s => s.id === reqScene) ? reqScene : (scenes[0]?.id || null);
+  } else {
+    const reqScene = q.get('scene');
+    if (reqScene && scenes.some(s => s.id === reqScene)) scene = reqScene;
+  }
+
+  const cutKeys = sc?.cuts ? Object.keys(sc.cuts).map(Number).filter(n => !Number.isNaN(n)) : [];
+  const lengths = (Array.isArray(data.lengths) && data.lengths.length ? data.lengths : cutKeys).map(Number);
+
+  let length = 0;
+  let cut = null;
+  let loop = null;
+
+  if (stage !== 'preview' && kind !== 'poster') {
+    const availLengths = lengths.length ? lengths : [Number(data.duration) || (kind === 'single' ? 6 : 8)];
+    const reqD = Number(q.get('d'));
+    length = availLengths.includes(reqD) ? reqD : availLengths[0];
+
+    if (kind === 'single') {
+      const repeats = Math.max(1, Math.round(length / 4));
+      const period = length / repeats;
+      loop = {period, repeats};
+    } else if (kind === 'multi') {
+      const rawCut = sc?.cuts?.[String(length)] || sc?.cuts?.[String(availLengths[0])] || null;
+      if (rawCut && Array.isArray(rawCut.scenes)) {
+        cut = {
+          length,
+          scenes: rawCut.scenes.map(w => ({
+            id: w.id,
+            start: w.start,
+            end: w.end,
+            lines: (w.lines || []).filter(k => !isHidden(k)),
+          })),
+        };
+      }
+    }
+  }
+
+  return {
+    format: fmt.id,
+    label: fmt.label,
+    width: fmt.w,
+    height: fmt.h,
+    short,
+    long,
+    ratio,
+    orientation,
+    safe,
+    formats: list.map(f => f.id),
+    kind,
+    stage,
+    lang,
+    langs,
+    dir,
+    copy,
+    lines,
+    scenes,
+    cut,
+    loop,
+    length,
+    duration: length,
+    scene,
+  };
+},{"stage":"final","kind":"multi","formats":[{"id":"9x16","label":"9:16","name":"Reels / Stories","w":1080,"h":1920,"safe":{"top":0.13,"bottom":0.2,"left":0.06,"right":0.12}},{"id":"4x5","label":"4:5","name":"Feed","w":1080,"h":1350,"safe":{"top":0.05,"bottom":0.06,"left":0.05,"right":0.05}},{"id":"1x1","label":"1:1","name":"Post","w":1080,"h":1080,"safe":{"top":0.05,"bottom":0.05,"left":0.05,"right":0.05}},{"id":"16x9","label":"16:9","name":"Pre-roll / YouTube","w":1920,"h":1080,"safe":{"top":0.06,"bottom":0.1,"left":0.05,"right":0.05}}],"langs":["en","de","fr","it","es"],"lengths":[12],"scenario":{"cuts":{"12":{"note":"The full story in three calm beats. The new hook is three words in every language, plus the question mark, so s1 still needs about 2.54 s at most. There is no separate offer because the brief gives none, which leaves reading room for the two proofs and the answer in all five languages. Needs in the slowest language: s1 2.54 s, s2 4.73 s, s3 4.35 s. That leaves about 0.4 s for transitions between reads.","scenes":[{"id":"s1","end":2.8,"lines":["h1"],"start":0},{"id":"s2","end":7.6,"lines":["p1","p2"],"start":2.8},{"id":"s3","end":12,"lines":["a1","cta"],"start":7.6}]}},"idea":"Paperwork stays open for weeks and never feels done; one Tilvo account gets the IBAN and the invoices finished, and the file is closed.","kind":"multi","lines":{"a1":{"role":"answer","text":{"de":"Ein Konto. Erledigt.","en":"One account. Done.","es":"Una cuenta. Listo.","fr":"Un compte. Réglé.","it":"Un conto. Fatto."},"scene":"s3","hideIn":[],"maxChars":20},"h1":{"role":"hook","text":{"de":"Letzter Monat noch offen?","en":"Last month still open?","es":"¿El mes pasado sin cerrar?","fr":"Le mois dernier traîne ?","it":"Mese scorso ancora aperto?"},"scene":"s1","hideIn":[],"maxChars":26},"p1":{"role":"proof","text":{"de":"IBAN am selben Tag.","en":"IBAN the same day.","es":"IBAN el mismo día.","fr":"IBAN le jour même.","it":"IBAN in giornata."},"scene":"s2","hideIn":[],"maxChars":20},"p2":{"role":"proof","text":{"de":"Rechnung in 30 Sekunden.","en":"Invoices in 30 seconds.","es":"Facturas en 30 segundos.","fr":"Factures en 30 secondes.","it":"Fatture in 30 secondi."},"scene":"s2","hideIn":[],"maxChars":24},"cta":{"role":"cta","text":{"de":"Konto eröffnen","en":"Open your account","es":"Abre tu cuenta","fr":"Ouvrir un compte","it":"Apri il conto"},"scene":"s3","hideIn":[],"maxChars":18}},"notes":"Revised per the studio note: the apps, juggling and logins angle has been removed from every line, the story and the alternatives. The hook now rests on the fold idea. Paperwork that is still 'open' is the tension; the answer 'One account. Done.' / 'Erledigt' / 'Réglé' / 'Fatto' / 'Listo' closes it, and it lands on the closing fold because a corner folding down means a task closed. 'Open' in the hook and 'Done' in the answer bracket the spot. The idea is universal, not wordplay: each language uses its own natural word for an unfinished file (offen, ouverts, aperte, pendiente). Every fact comes from the brand guide's fictional facts: IBAN the same day, invoices in 30 seconds, opening in 8 minutes. Everything else is unchanged. ALT HOOKS: [{\"en\":\"Last month still open?\",\"de\":\"Letzter Monat noch offen?\",\"fr\":\"Le mois dernier traîne ?\",\"it\":\"Mese scorso ancora aperto?\",\"es\":\"¿El mes pasado sin cerrar?\"},{\"en\":\"When does it close?\",\"de\":\"Wann ist das erledigt?\",\"fr\":\"Quand est-ce bouclé ?\",\"it\":\"Quando si chiude?\",\"es\":\"¿Cuándo se cierra?\"}] ALT CTAS: [{\"en\":\"Open in 8 minutes\",\"de\":\"In 8 Min. eröffnen\",\"fr\":\"Ouvrir en 8 minutes\",\"it\":\"Apri in 8 minuti\",\"es\":\"Abre en 8 minutos\"},{\"en\":\"Get your IBAN today\",\"de\":\"IBAN heute holen\",\"fr\":\"Mon IBAN aujourd'hui\",\"it\":\"Il tuo IBAN oggi\",\"es\":\"Tu IBAN hoy mismo\"}]","theme":"Business paperwork never feels finished; Tilvo folds it away into one account and closes it.","scenes":[{"id":"s1","beat":"HOOK","lines":["h1"],"story":"The viewer recognises business paperwork that stays open for days or weeks and never quite gets finished. The feeling is a quiet, familiar weight of something left undone. The product has not appeared yet; the unfinished paperwork is the problem."},{"id":"s2","beat":"PROOF","lines":["p1","p2"],"story":"The viewer understands that the open paperwork is closing one item at a time: an account that is ready the same day and sends invoices in seconds. The feeling is relief turning into curiosity. The product is the tool that finishes what was left open."},{"id":"s3","beat":"ANSWER + CTA","lines":["a1","cta"],"story":"The viewer gets the answer: one account, and the job is closed. The feeling is calm satisfaction, a task ticked off. The product is the reward, and opening it is the obvious next step."}],"version":2,"languages":["en","de","fr","it","es"]}})</script><script>(function(){var F=window.FORMA;if(!F||!F.syncVideo||F._labArb)return;var o=F.syncVideo;F._labArb=1;
+F.syncVideo=function(v,t,off){if(!v)return;off=off||0;var q=v._labQ||(v._labQ=[]);q.push([t,off]);if(q.length>1)return;
+queueMicrotask(function(){var c=v._labQ;v._labQ=[];var p=v._labP||(v._labP={}),pick=c[c.length-1];
+if(c.length>1)for(var i=0;i<c.length;i++){var k=c[i][1].toFixed(3),g=c[i][0]-c[i][1];if(p[k]!==undefined&&Math.abs(p[k]-g)>1e-6)pick=c[i];}
+for(var j=0;j<c.length;j++)p[c[j][1].toFixed(3)]=c[j][0]-c[j][1];o.call(F,v,pick[0],pick[1]);});};})();</script><script type="importmap">{"imports":{"three":"../lib/three/build/three.min.js","three/addons/":"../lib/three/examples/jsm/"}}</script><script src="../lib/gsap.js"></script>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Bricolage";src:url("assets/fonts/BricolageGrotesque-var.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;}
+@font-face{font-family:"Inter";src:url("assets/fonts/Inter-variable.woff2") format("woff2");font-weight:100 900;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#050b08}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#050b08}
+
+/* END CARD (under the page) */
+#end{position:absolute;inset:0}
+#end .card{position:absolute;inset:0;
+  background:
+   radial-gradient(ellipse 120% 48% at 50% 108%,rgba(200,241,53,.42) 0%,rgba(168,214,48,.26) 22%,rgba(64,120,52,.14) 48%,rgba(22,58,47,.06) 72%,rgba(11,31,26,0) 100%),
+   linear-gradient(180deg,#0B1F1A 0%,#0B1F1A 45%,#0f2a22 75%,#163A2F 100%)}
+#foldsvg{position:absolute;inset:0;width:100%;height:100%}
+#wm{position:absolute;display:block}
+
+/* THE PAGE: the supplied clip, never redrawn */
+#plate{position:absolute;inset:0;overflow:hidden;background:#050b08}
+#push{position:absolute;inset:0}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#cam video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+#peel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* TYPE LAYER */
+#type{position:absolute;inset:0;pointer-events:none}
+.blk{position:absolute}
+.drift{display:flex;flex-direction:column;align-items:flex-start}
+.hl{position:relative;font-family:"Bricolage","Arial Narrow",sans-serif;font-weight:800;font-stretch:75%;font-variation-settings:"wdth" 75,"opsz" 96;
+  color:#fff;line-height:.95;letter-spacing:0;text-wrap:balance;hyphens:none;overflow-wrap:normal;word-break:normal;text-align:start}
+.ln{display:block;white-space:nowrap;opacity:0}
+.pillw{display:flex;opacity:0;transform-origin:0 50%}
+[dir="rtl"] .pillw{transform-origin:100% 50%}
+.pill{display:inline-flex;align-items:center;height:2em;padding:0 .92em;border-radius:999px;background:#C8F135;color:#0B1F1A;
+  font-family:"Inter",sans-serif;font-weight:600;font-size:calc(var(--s)*2.6);letter-spacing:0;white-space:nowrap}
+.gap{flex:none}
+#ctaw{position:absolute;transform-origin:0 50%}
+[dir="rtl"] #ctaw{transform-origin:100% 50%}
+#cta{height:calc(var(--s)*8.9);padding:0 calc(var(--s)*4.1);font-size:calc(var(--s)*3.5)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="end">
+    <div class="card"></div>
+    <img crossorigin="anonymous" id="wm" src="assets/tilvo-wordmark-lime.svg" alt="tilvo">
+    <div id="ctaw"><div class="pill" id="cta"></div></div>
+    <svg id="foldsvg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+
+  <div id="plate">
+    <div id="push">
+      <div id="cam">
+        <video crossorigin="anonymous" id="clip" src="assets/tilvo-fold12.mp4" poster="assets/tilvo-fold12.jpg" muted playsinline preload="auto"></video>
+      </div>
+    </div>
+  </div>
+  <svg id="peel" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <div id="type">
+    <div class="blk" id="hook"><div class="drift" id="hookIn"><div class="hl" id="hookHl"></div></div></div>
+    <div class="blk" id="proofs"><div class="drift" id="proofIn">
+      <div class="hl" id="p1Hl"></div><div class="pillw" id="pill1w"><div class="pill" id="pill1"></div></div>
+      <div class="gap" id="pgap"></div>
+      <div class="hl" id="p2Hl"></div><div class="pillw" id="pill2w"><div class="pill" id="pill2"></div></div>
+    </div></div>
+    <div class="blk" id="answer"><div class="hl" id="ansHl"></div></div>
+  </div>
+</div>
+
+<script type="application/json" id="forma-motion">
+{"scenes":{
+ "s1":{"in":"The 12 s master (tilvo-fold12 / tilvo-fold12-wide) plays 1:1 with the film clock from frame 0, full-bleed cover, one fixed framing for the whole film. Hook is in place at frame 0 (thumbnail).","hold":"The chrome sheet turns slowly, corner still curled up; hook drifts up a few px.","out":"Hook lines slide up 40px and fade (400ms)."},
+ "s2":{"in":"'IBAN the same day.' rises 24px with a fade, its pill (with its label) rises with it. At mid-window 'Invoices in 30 seconds.' rises in with its pill.","hold":"The clip's corner keeps bending down, revealing more of the lime card. The camera never moves; only the clip moves.","out":"Proofs fade (300ms) as the clip's fold lands."},
+ "s3":{"in":"'One account. Done.' cuts in on the landing. 1.8s before the end the top-right corner of the whole frame peels down (lime back, long soft shadow), revealing the ink end card; the answer match-moves to its end-card place.","hold":"End card's own corner folds down with a small overshoot, CTA settles; still from 1.05s before the end.","out":"Hold."}},
+ "recurring":"The supplied chrome sheet and its folding corner; answered by the frame peel and the end card's folded corner."}
+</script>
+
+<script>
+(function(){
+  const F = window.FORMA;
+  window.renderFrame = function(){};
+  const W = F.width, H = F.height, S = Math.min(W,H);
+  const safe = F.safe || {top:0,bottom:0,left:0,right:0};
+  const RTL = F.dir === 'rtl';
+  const lang = (F.lang||'en').slice(0,2);
+  const fmt = F.format;
+  const portrait = H > W*1.05;
+  const landscape = W > H*1.05;
+
+  const ALL = {
+    h1:{de:"Papierkram noch offen?",en:"Paperwork still open?",es:"¿Papeleo aún pendiente?",fr:"Dossiers toujours ouverts ?",it:"Pratiche ancora aperte?"},
+    p1:{de:"IBAN am selben Tag.",en:"IBAN the same day.",es:"IBAN el mismo día.",fr:"IBAN le jour même.",it:"IBAN in giornata."},
+    p2:{de:"Rechnung in 30 Sekunden.",en:"Invoices in 30 seconds.",es:"Facturas en 30 segundos.",fr:"Factures en 30 secondes.",it:"Fatture in 30 secondi."},
+    a1:{de:"Ein Konto. Erledigt.",en:"One account. Done.",es:"Una cuenta. Listo.",fr:"Un compte. Réglé.",it:"Un conto. Fatto."}
+  };
+  const PILLS = {
+    en:["IBAN ready","Invoice sent · 0:30"], de:["IBAN bereit","Rechnung gesendet · 0:30"],
+    fr:["IBAN prêt","Facture envoyée · 0:30"], it:["IBAN pronto","Fattura inviata · 0:30"],
+    es:["IBAN listo","Factura enviada · 0:30"]
+  };
+  const copy = k => (F.copy && typeof F.copy[k]==='string' && F.copy[k].trim()) ? F.copy[k] : null;
+  const prep = s => s.replace(/\s+([?!:;»])/g,'\u00A0$1').replace(/«\s+/g,'«\u00A0').replace(/(\d)\s+/g,'$1\u00A0');
+  const variants = k => { const set = new Set(); Object.values(ALL[k]||{}).forEach(v=>set.add(prep(v))); const c=copy(k); if(c) set.add(prep(c)); return [...set]; };
+
+  const cut = F.cut || {length:F.length, scenes:(F.scenes||[]).map((s,i,a)=>({id:s.id,start:i*F.length/a.length,end:(i+1)*F.length/a.length,lines:s.lines}))};
+  const win = id => cut.scenes.find(s=>s.id===id);
+  const lineIn = (id,k) => { const w=win(id); return !!(w && w.lines.includes(k) && copy(k)); };
+  const hookScene = lineIn('s1','h1') ? 's1' : (lineIn('s3','h1') ? 's3' : (lineIn('s2','h1')?'s2':null));
+  const hasP1 = lineIn('s2','p1'), hasP2 = lineIn('s2','p2');
+  const hasA1 = lineIn('s3','a1'), hasCTA = lineIn('s3','cta');
+  // when the whole-frame page peel starts (same formula as the s3 builder)
+  const PEEL_AT = (()=>{ const w=win('s3'); return w ? Math.max(w.start+Math.min(1.2,(w.end-w.start)*.35), w.end-1.8) : (cut.length||F.length||12); })();
+  // fixed headline cap height per format, as a share of the frame height (16:9 keeps its fitted size)
+  const CAP_SHARE = {'9x16':.055,'4x5':.06,'1x1':.07}[F.format] || 0;
+  const FIXED = CAP_SHARE>0;
+
+  const $ = id => document.getElementById(id);
+  const stage=$('stage'), plate=$('plate'), push=$('push'), cam=$('cam'), video=$('clip');
+  const peelSvg=$('peel'), foldSvg=$('foldsvg');
+
+  // ONE continuous camera: the 12 s master plays 1:1 with the film clock, object-fit cover over the whole frame, never re-framed.
+  // 9:16 + 4:5 play tilvo-fold12.mp4 (1080x1920); 16:9 + 1:1 play tilvo-fold12-wide.mp4 (1920x1080, object centred)
+  const WIDE = !portrait;
+  const SRC = WIDE ? {w:1920,h:1080} : {w:1080,h:1920};
+  if (WIDE){
+    video.setAttribute('poster','assets/tilvo-fold12-wide.jpg');
+    video.setAttribute('src','assets/tilvo-fold12-wide.mp4');
+    cam.style.width='1920px'; cam.style.height='1080px';
+  }
+  const sideLayout = !portrait;
+  // object bounds in source px: A = during the hook (0..3.1 s), B = over the whole film. Measured from the clip itself in setup;
+  // these estimates are only the fallback if the clip cannot be read.
+  const FALLBACK = WIDE ? {top0:352, topA:340, leftA:770, rightA:1200, topB:300, leftB:736, rightB:1268, bottom0:945}
+                        : {top0:515, topA:505, leftA:218, rightA:960, topB:358, leftB:200, rightB:1080, bottom0:1590};
+  function clipSeek(t){
+    return new Promise((res,rej)=>{
+      const ok=()=>{ video.removeEventListener('seeked',ok); video.removeEventListener('error',bad); res(); };
+      const bad=()=>{ video.removeEventListener('seeked',ok); video.removeEventListener('error',bad); rej(video.error||new Error('clip seek failed')); };
+      video.addEventListener('seeked',ok); video.addEventListener('error',bad);
+      video.currentTime=t;
+    });
+  }
+  function scanFrame(d,cw,ch,f){
+    const lum=i=>.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+    let top=-1;
+    for(let y=0;y<Math.floor(ch*.5) && top<0;y++){ let n=0; for(let x=0;x<cw;x++){ if(lum((y*cw+x)*4)>110) n++; } if(n>=2) top=y; }
+    if(top<0) return null;
+    let left=-1, right=-1;
+    if (WIDE){
+      const yN=Math.floor(ch*.72), yR=Math.floor(ch*.5);
+      for(let x=0;x<cw && left<0;x++){ let n=0; for(let y=top;y<yN;y++){ const i=(y*cw+x)*4, mx=Math.max(d[i],d[i+1],d[i+2]), mn=Math.min(d[i],d[i+1],d[i+2]); if(lum(i)>120 && mx-mn<.3*mx) n++; } if(n>=2) left=x; }
+      for(let x=cw-1;x>=0 && right<0;x--){ let n=0; for(let y=top;y<yR;y++){ if(lum((y*cw+x)*4)>120) n++; } if(n>=2) right=x; }
+      if(left<0||right<0||right<=left) return null;
+    }
+    return {top:top*f, left:left*f, right:(right+1)*f};
+  }
+  async function measureClip(){
+    const fb = Object.assign({}, FALLBACK);
+    try{
+      if (video.readyState < 1) await new Promise((res,rej)=>{ video.addEventListener('loadedmetadata',res,{once:true}); video.addEventListener('error',()=>rej(video.error||new Error('clip failed to load')),{once:true}); });
+      const dur = video.duration, f=6, cw=Math.round(SRC.w/f), ch=Math.round(SRC.h/f);
+      const c=document.createElement('canvas'); c.width=cw; c.height=ch;
+      const g=c.getContext('2d',{willReadFrequently:true});
+      const times=[]; for(let t=0;t<dur;t+=.4) times.push(t); times.push(2.8,3.1,dur-.05);
+      cut.scenes.forEach(s=>times.push(s.start,s.end)); times.push(PEEL_AT, PEEL_AT+.3);
+      const A=[], B=[];
+      for (const t0 of times){ const t=Math.min(Math.max(0,t0),dur-.05);
+        await clipSeek(t); g.drawImage(video,0,0,cw,ch);
+        const r=scanFrame(g.getImageData(0,0,cw,ch).data,cw,ch,f); if(!r) continue;
+        r.t=t; B.push(r); if (t<=3.1) A.push(r); if (t===0) fb.top0=r.top; }
+      if (!A.length || B.length < times.length*.6){ console.error('tilvo: clip bounds unreadable, using estimates'); return FALLBACK; }
+      const pad=f*1.5, mn=(a,k)=>Math.min(...a.map(r=>r[k])), mx=(a,k)=>Math.max(...a.map(r=>r[k]));
+      fb.topA=mn(A,'top')-pad; fb.topB=mn(B,'top')-pad;
+      if (WIDE){ fb.leftA=mn(A,'left')-pad; fb.leftB=mn(B,'left')-pad; fb.rightA=mx(A,'right')+pad; fb.rightB=mx(B,'right')+pad; }
+      // where the object is while each scene's lines are on screen (proofs: s2; answer: s3 until the page peels)
+      const within=(a,b)=>B.filter(r=>r.t>=a-.05 && r.t<=b+.05);
+      const w2=win('s2'), w3=win('s3');
+      const P = w2 ? within(w2.start,w2.end) : [], Q = w3 ? within(w3.start,PEEL_AT+.3) : [];
+      if (P.length){ fb.topP=mn(P,'top')-pad; if (WIDE) fb.leftP=mn(P,'left')-pad; }
+      if (Q.length){ fb.topQ=mn(Q,'top')-pad; if (WIDE) fb.leftQ=mn(Q,'left')-pad; }
+      video.currentTime=0;
+      return fb;
+    }catch(e){ console.error(e); return FALLBACK; }
+  }
+  // the base of the object is not read from pixels (its floor reflection is as bright as it); it follows the clip's own push, centred ~56.5% down
+  function bottomOf(m){ const c=.565*SRC.h; const s=Math.max(1,(c-m.topB)/Math.max(1,c-m.top0)); return c+(m.bottom0-c)*s; }
+
+  let CS, shA, shB, shP, shQ, Lx, Rlim, colRight, colW, hookColW, z1, z2, bandW;
+  const SWAP = fmt==='9x16' || fmt==='1x1' || (portrait && fmt!=='9x16');
+  const TOPBAND = fmt==='1x1';
+  function plan(m){
+    const bottomB = bottomOf(m);
+    const cover = WIDE ? Math.max(W/1920,H/1080) : Math.max(W/1080,H/1920);
+    const clampX = (x,k)=>Math.min(0,Math.max(W-SRC.w*k,x)), clampY=(y,k)=>Math.min(0,Math.max(H-SRC.h*k,y));
+    let k=cover, x=(W-SRC.w*k)/2, y=(H-SRC.h*k)/2;
+    if (WIDE && landscape){
+      // object at ~68% from the left: scale up (max 1.3x cover) only as much as needed so the video still covers the frame
+      const cxA=(m.leftA+m.rightA)/2;
+      k=Math.min(1.3*cover, Math.max(cover, .68*W/cxA));
+      x=clampX(.68*W-cxA*k,k);
+      y=clampY((H-(m.topB+bottomB)*k)/2,k);
+    } else if (WIDE){
+      // square: the object sits right of the copy with >= 6% from the right edge, the copy left of / above it
+      x=clampX(W-S*.06-m.rightB*k,k);
+    } else if (fmt!=='9x16' && !(H/W>1.6)){
+      // 4:5: as low as needed to keep the copy band above the object; the base stays in frame where the clip allows
+      const yBottom=H-S*.02-bottomB*k, yCopy=safe.top+S*.01+S*.17+S*.045-m.topB*k;
+      y=clampY(Math.max(yBottom,yCopy),k);
+    }
+    CS={x,y,k};
+    shA={top:y+m.topA*k, left:x+m.leftA*k};
+    shB={topEnd:y+m.topB*k, left:x+m.leftB*k, right:x+m.rightB*k, bottom:y+bottomB*k};
+    shP={top:y+(m.topP!=null?m.topP:m.topB)*k, left:x+(m.leftP!=null?m.leftP:(m.leftB||0))*k};
+    shQ={top:y+(m.topQ!=null?m.topQ:m.topB)*k, left:x+(m.leftQ!=null?m.leftQ:(m.leftB||0))*k};
+    // ---------- grid ----------
+    Lx = Math.max(safe.left, fmt==='1x1' ? S*.05 : S*.074);
+    Rlim = W - Math.max(safe.right, S*.074);
+    colRight = Rlim;
+    if (WIDE) colRight = Math.min(W*.45, shB.left - (fmt==='1x1' ? S*.045 : S*.06));
+    colW = colRight - Lx;
+    // the hook only shares the frame with the object as it is during s1, so it gets the wider column
+    hookColW = WIDE ? Math.min(W*.45, shA.left - (fmt==='1x1' ? S*.035 : S*.06)) - Lx : colW;
+    if (portrait){
+      z1 = {top:(fmt==='9x16' ? safe.top+S*.01 : Math.max(safe.top,H*.04)+S*.03), bottom:shA.top - S*.055};
+      z2 = {top:safe.top + S*.01, bottom:shB.topEnd - S*.045};
+    } else {
+      z1 = z2 = {top:safe.top + S*.03, bottom:H - safe.bottom - S*.03};
+    }
+    // 1:1: proofs and answer sit on the wall above the object (full copy width), at the hook's size
+    if (TOPBAND) z2 = {top:safe.top + S*.02, bottom:shB.topEnd - S*.045};
+    bandW = Rlim - Lx;
+  }
+
+  // the studio in the clip is the only ground; this colour only shows before the first frame decodes
+  const ground = '#050b08';
+  stage.style.background = ground; plate.style.background = ground;
+
+  const pillH = S*.052, pillMt = S*.013, gapH = S*.022;
+
+  // ---------- measuring ----------
+  const typeL=$('type');
+  const M=document.createElement('div'); M.className='hl'; M.style.cssText='position:absolute;left:0;top:0;visibility:hidden;';
+  typeL.appendChild(M);
+  function fillWords(el,text){ el.textContent=''; const ws=text.split(' '); const sp=[];
+    ws.forEach((w,i)=>{ const s=document.createElement('span'); s.textContent=w; el.appendChild(s); sp.push(s); if(i<ws.length-1) el.appendChild(document.createTextNode(' ')); });
+    return sp; }
+  function groups(sp){ const g=[]; let last=null; sp.forEach(s=>{ const tp=s.offsetTop; if(last===null||Math.abs(tp-last)>2){ g.push([]); last=tp; } g[g.length-1].push(s); }); return g; }
+  function measure(text,fs,w){ M.style.fontSize=fs+'px'; M.style.width=w+'px'; const sp=fillWords(M,text); const h=M.offsetHeight;
+    let mw=0; groups(sp).forEach(l=>{ const a=l[0].getBoundingClientRect(), b=l[l.length-1].getBoundingClientRect(); mw=Math.max(mw, RTL? a.right-b.left : b.right-a.left); });
+    return {h,mw}; }
+  function fitSize(texts,w,maxH,max,min){ let fs=Math.floor(max);
+    const ok=f=>texts.every(t=>{ const m=measure(t,f,w); return m.h<=maxH+.5 && m.mw<=w+.5; });
+    while(fs>min && !ok(fs)) fs-=1; return fs; }
+  function setLines(el,text,fs,w){ el.style.fontSize=fs+'px'; el.style.width=w+'px'; const sp=fillWords(el,text); const g=groups(sp);
+    el.textContent=''; return g.map(l=>{ const d=document.createElement('div'); d.className='ln'; d.textContent=l.map(s=>s.textContent).join(' '); el.appendChild(d); return d; }); }
+  function placeX(el,x,w){ if(RTL){ el.style.right=x+'px'; el.style.left='auto'; } else el.style.left=x+'px'; if(w!=null) el.style.width=w+'px'; }
+
+  // ---------- fixed type sizes (9:16, 4:5, 1:1) ----------
+  // pill text = 40% of the headline size; pill height 2em, so its height is 0.8 x headline size
+  const pH = f => .8*f;
+  function sizePill(pill,f,maxW){ pill.style.fontSize=(.4*f)+'px'; const w=pill.offsetWidth; if(w>maxW) pill.style.fontSize=(.4*f*maxW/w)+'px'; }
+  function capRatio(fam){ const g=document.createElement('canvas').getContext('2d'); g.font=`800 200px ${fam}`; g.fontStretch='condensed';
+    const r=g.measureText('H').actualBoundingBoxAscent/200; return (r>.5 && r<.9) ? r : .72; }
+  // at most two lines, never wider than the column, never past the zone's bottom (the object)
+  function fitIn(texts,z,target,extra){
+    const ok=f=>texts.every(t=>{ const m=measure(t,f,z.w); return m.h<=2*.95*f+2 && m.mw<=z.w+.5 && m.h+extra(f)<=z.bottom-z.top+.5; });
+    let f=Math.floor(target); while(f>S*.035 && !ok(f)) f--; return f; }
+  function pick(texts,zones,target,extra,label){ let best=null;
+    for(const z of zones){ const f=fitIn(texts,z,target,extra); if(f>=Math.floor(target)) return {z,f}; if(!best||f>best.f) best={z,f}; }
+    console.warn(`tilvo: ${label} cannot keep its fixed size clear of the object; set at ${best.f}px instead of ${Math.floor(target)}px`);
+    return best; }
+  // 1:1: left of the object first; 9:16 / 4:5 (and 1:1 when the left column is too narrow): the wall above the object.
+  // The top safe band is entered only when the fixed size does not fit below it.
+  function zonesFor(objTop,leftW,gap){
+    const softTop = safe.top + (fmt==='1x1' ? S*.02 : S*.01);
+    const hardTop = fmt==='9x16' ? H*.06 : Math.max(S*.03, safe.top*.6);
+    const zs=[];
+    if (fmt==='1x1') zs.push({w:leftW, top:safe.top+S*.03, bottom:H-safe.bottom-S*.03, align:'center'});
+    zs.push({w:bandW, top:softTop, bottom:objTop-gap, align:'bottom'});
+    if (hardTop<softTop) zs.push({w:bandW, top:hardTop, bottom:objTop-gap, align:'bottom'});
+    return zs; }
+  const leftColTo = objLeft => Math.min(W*.45, objLeft - S*.045) - Lx;
+
+  const EF = {}; let PEEL=null, ENDF=null, fF=Math.round(S*.2);
+
+  F.setup(async () => {
+    await Promise.all([document.fonts.load('800 100px "Bricolage"'), document.fonts.load('600 28px "Inter"')]);
+    await document.fonts.ready;
+    const allTxt = Object.keys(ALL).map(k=>copy(k)||'').join(' ');
+    if (!document.fonts.check('800 16px "Bricolage"', allTxt||'a')) document.querySelectorAll('.hl').forEach(e=>e.style.fontFamily='"Arial Narrow","Roboto Condensed",sans-serif');
+    // read where the object really is in the 12 s master, then frame it once for the whole film
+    plan(await measureClip());
+    // headline font size that gives the requested cap height in this format
+    const FIX = FIXED ? CAP_SHARE*H / capRatio(getComputedStyle($('hookHl')).fontFamily) : 0;
+
+    // one fixed camera: set once, never tweened
+    gsap.set(cam,{transformOrigin:'0 0', x:CS.x, y:CS.y, scale:CS.k});
+
+    // ----- HOOK -----
+    let hookLines=[], hookFs=0;
+    const hookEl=$('hook'), hookHl=$('hookHl');
+    if (hookScene){
+      let z, fs;
+      if (FIXED){
+        const o = hookScene==='s3' ? {top:shQ.top,left:shQ.left} : {top:shA.top,left:shA.left};
+        const lw = hookScene==='s3' ? leftColTo(shQ.left) : hookColW;
+        const r = pick(variants('h1'), zonesFor(o.top, lw, S*.055), FIX, ()=>0, 'hook'); z=r.z; fs=r.f;
+      } else {
+        z={w:hookColW, top:z1.top, bottom:z1.bottom, align: portrait?'bottom':'center'};
+        fs=fitSize(variants('h1'), hookColW, z1.bottom-z1.top, fmt==='1x1' ? S*.10 : S*.15, S*.045);
+      }
+      hookFs=fs;
+      hookLines=setLines(hookHl, prep(copy('h1')), fs, z.w);
+      placeX(hookEl,Lx,z.w);
+      const h=hookEl.offsetHeight;
+      hookEl.style.top = (z.align==='bottom' ? z.bottom-h : (z.top+z.bottom)/2-h/2)+'px';
+    } else hookEl.style.display='none';
+
+    // ----- PROOFS -----
+    let p1Lines=[], p2Lines=[];
+    const proofsEl=$('proofs');
+    const pl = PILLS[lang]||PILLS.en;
+    $('pill1').textContent = copy('pill1')||pl[0]; $('pill2').textContent = copy('pill2')||pl[1];
+    [$('pill1w'),$('pill2w')].forEach(e=>e.style.marginTop=pillMt+'px');
+    $('pgap').style.height = (hasP1&&hasP2? gapH:0)+'px';
+    if (!hasP1){ $('p1Hl').style.display='none'; $('pill1w').style.display='none'; }
+    if (!hasP2){ $('p2Hl').style.display='none'; $('pill2w').style.display='none'; }
+    if (hasP1||hasP2){
+      const swap = SWAP && hasP1 && hasP2;
+      let fs, z;
+      if (FIXED){
+        const texts=[...(hasP1?variants('p1'):[]), ...(hasP2?variants('p2'):[])];
+        const r=pick(texts, zonesFor(shP.top, leftColTo(shP.left), S*.045), FIX, f=>pH(f)+pillMt, 'proofs'); fs=r.f; z=r.z;
+      } else {
+        const langs=new Set(Object.keys(ALL.p1)); const pairs=[...langs].map(l=>[hasP1?prep(ALL.p1[l]):null, hasP2?prep(ALL.p2[l]):null]);
+        pairs.push([hasP1?prep(copy('p1')):null, hasP2?prep(copy('p2')):null]);
+        const extra = f => swap ? pH(f)+pillMt : (hasP1?pH(f)+pillMt:0)+(hasP2?pH(f)+pillMt:0)+(hasP1&&hasP2?gapH:0);
+        const zH=z2.bottom-z2.top;
+        const pW = TOPBAND ? bandW : colW;
+        const ok=f=>pairs.every(([a,b])=>{ let h=0, mw=0; [a,b].forEach(t=>{ if(t){ const m=measure(t,f,pW); h = swap ? Math.max(h,m.h) : h+m.h; mw=Math.max(mw,m.mw);} }); return h+extra(f)<=zH+.5 && mw<=pW+.5; });
+        fs=Math.floor(TOPBAND ? (hookFs||S*.10) : (SWAP ? H*.06/.95 : S*.096)); while(fs>S*.04 && !ok(fs)) fs--;
+        z={w:pW, top:z2.top, bottom:z2.bottom, align:(portrait||swap)?'bottom':'center'};
+      }
+      if (hasP1) p1Lines=setLines($('p1Hl'), prep(copy('p1')), fs, z.w);
+      if (hasP2) p2Lines=setLines($('p2Hl'), prep(copy('p2')), fs, z.w);
+      placeX(proofsEl,Lx,z.w);
+      sizePill($('pill1'),fs,z.w); sizePill($('pill2'),fs,z.w);
+      if (swap){
+        // p2 + its pill sit in the same place as p1 + its pill (top-aligned); p1 leaves before p2 arrives
+        $('pgap').style.height='0px';
+        const h1=$('p1Hl').offsetHeight + pillMt + $('pill1').offsetHeight;
+        $('p2Hl').style.marginTop = (-h1)+'px';
+        const h2=$('p2Hl').offsetHeight + pillMt + $('pill2').offsetHeight, hm=Math.max(h1,h2);
+        proofsEl.style.top = (z.align==='bottom' ? z.bottom-hm : (z.top+z.bottom)/2-hm/2)+'px';
+      } else {
+        const h=proofsEl.offsetHeight;
+        proofsEl.style.top = (z.align==='bottom' ? z.bottom-h : (z.top+z.bottom)/2-h/2)+'px';
+      }
+      EF.swap = swap;
+    } else proofsEl.style.display='none';
+
+    // ----- END CARD layout -----
+    const ctaH = S*.089;
+    const ctaw=$('ctaw'), wm=$('wm');
+    let ctaTop = H - safe.bottom - S*.04 - ctaH;
+    if (fmt==='9x16') ctaTop = Math.min(H*.66, ctaTop);
+    const wmW = landscape ? S*.56 : (portrait ? S*.56 : S*.46);
+    const wmH = wmW*(158.6/377.6), clear = wmH*.68;
+    let ansTop = safe.top + S*.06, ansBottom, ansW;
+    if (landscape){
+      const wmLeft = Rlim - wmW;
+      wm.style.width=wmW+'px'; wm.style.height=wmH+'px';
+      placeX(wm, RTL? Lx : wmLeft); wm.style.top=(H/2-wmH/2)+'px';
+      if (RTL){ wm.style.right='auto'; wm.style.left=Lx+'px'; }
+      ansBottom = ctaTop - S*.08; ansW = wmLeft - clear - Lx;
+    } else {
+      const wmTop = ctaTop - clear - wmH;
+      wm.style.width=wmW+'px'; wm.style.height=wmH+'px'; placeX(wm,Lx); wm.style.top=wmTop+'px';
+      ansBottom = wmTop - clear; ansW = Math.min(Rlim, W - fF - S*.02) - Lx;
+    }
+    placeX(ctaw,Lx); ctaw.style.top=ctaTop+'px';
+    if (hasCTA) $('cta').textContent = copy('cta'); else ctaw.style.display='none';
+
+    // ----- ANSWER (end place + clip-phase place) -----
+    let ansLines=[]; const ansEl=$('answer');
+    let flip={x:0,y:0,s:1};
+    if (hasA1){
+      const zH = ansBottom-ansTop;
+      const vs = variants('a1');
+      const fs = fitSize(vs, ansW, zH, S*.16, S*.05);
+      ansLines = setLines($('ansHl'), prep(copy('a1')), fs, ansW);
+      placeX(ansEl,Lx,ansW); ansEl.style.top=ansTop+'px';
+      const h=ansEl.offsetHeight;
+      let ty, s;
+      if (FIXED){
+        // during the clip the answer sits at the fixed headline size, clear of the object as it is in s3
+        const tgt=FIX/fs; let best=null;
+        for (const z of zonesFor(shQ.top, leftColTo(shQ.left), S*.045)){
+          let sz=tgt; vs.forEach(t=>{ const m=measure(t,fs,ansW); sz=Math.min(sz, z.w/m.mw, (z.bottom-z.top)/m.h); });
+          if (sz>=tgt-1e-3){ best={z,s:sz}; break; }
+          if (!best || sz>best.s) best={z,s:sz};
+        }
+        if (best.s<tgt-1e-3) console.warn(`tilvo: answer cannot keep its fixed size clear of the object; set at ${Math.round(fs*best.s)}px instead of ${Math.round(FIX)}px`);
+        s=best.s; const z=best.z;
+        ty = z.align==='bottom' ? z.bottom - h*s : (z.top+z.bottom)/2 - h*s/2;
+      } else {
+        const cz = (portrait || TOPBAND) ? z2 : z1;
+        const czH = cz.bottom-cz.top;
+        const cW = TOPBAND ? bandW : colW;
+        s = TOPBAND ? (hookFs||S*.10)/fs : 1;
+        vs.forEach(t=>{ const m=measure(t,fs,ansW); s=Math.min(s, cW/m.mw, czH/m.h); });
+        ty = (portrait || TOPBAND) ? cz.bottom - h*s : (cz.top+cz.bottom)/2 - h*s/2;
+      }
+      flip={x:0, y:ty-ansTop, s};
+      gsap.set(ansEl,{transformOrigin: RTL?'100% 0':'0 0', x:flip.x, y:flip.y, scale:flip.s});
+    } else ansEl.style.display='none';
+    M.remove();
+
+    // ---------- TIMELINE ----------
+    const tl = gsap.timeline({paused:true});
+    tl.set({}, {}, F.length || cut.length);
+    const rise = S*.022;
+    const order = cut.scenes.map(s=>s.id);
+    const nextOf = id => order[order.indexOf(id)+1];
+
+    const SCENES = {
+      s1(tl,w,lines){
+        const d=w.end-w.start, sc=Math.min(1,d/1.6);
+        if (hookScene==='s1' && hookLines.length){
+          if (w.start<=.01) gsap.set(hookLines,{opacity:1,y:0});
+          else tl.fromTo(hookLines,{opacity:0,y:rise},{opacity:1,y:0,duration:Math.max(.25,.5*sc),stagger:.08,ease:'power3.out'},w.start);
+          tl.fromTo($('hookIn'),{y:0},{y:-S*.012,ease:'none',duration:d},w.start);
+          if (nextOf('s1')) tl.fromTo(hookLines,{opacity:1,y:0},{opacity:0,y:-S*.037,duration:Math.max(.25,.4*sc),stagger:.04,ease:'power2.in',immediateRender:false},w.end-.3*sc);
+        }
+      },
+      s2(tl,w,lines){
+        const d=w.end-w.start, sc=Math.min(1,d/1.6);
+        const items=[];
+        const enter=(ln,pill,at)=>{
+          const dur=Math.max(.25,.5*sc);
+          tl.fromTo(ln,{opacity:0,y:rise},{opacity:1,y:0,duration:dur,stagger:.08,ease:'power3.out'},at);
+          // the pill is one piece with its label and arrives with its line, never as an empty capsule
+          tl.fromTo(pill,{opacity:0,y:rise},{opacity:1,y:0,duration:dur,ease:'power3.out'},at);
+          items.push(...ln,pill);
+        };
+        const t1 = w.start+.1*sc;
+        if (p1Lines.length) enter(p1Lines,$('pill1w'),t1);
+        const t2 = p1Lines.length ? w.start+d*.5 : t1;
+        if (EF.swap && p1Lines.length && p2Lines.length){
+          // p1 slides up and out just before p2 rises into the same place
+          const out=[...p1Lines,$('pill1w')], od=Math.max(.25,.35*sc);
+          tl.fromTo(out,{opacity:1,y:0},{opacity:0,y:-S*.03,duration:od,stagger:.03,ease:'power2.in',immediateRender:false},t2-od-.05);
+          items.length=0;
+        }
+        if (p2Lines.length) enter(p2Lines,$('pill2w'), t2);
+        tl.fromTo($('proofIn'),{y:0},{y:-S*.01,ease:'none',duration:d},w.start);
+        if (items.length && nextOf('s2')) tl.fromTo(items,{opacity:1},{opacity:0,duration:Math.max(.25,.3*sc),ease:'power1.in',immediateRender:false},w.end-.3*sc);
+      },
+      s3(tl,w,lines){
+        const d=w.end-w.start;
+        const peelStart=Math.max(w.start+Math.min(1.2,d*.35), w.end-1.8);
+        let aStart=w.start+.4;
+        if (hookScene==='s3' && hookLines.length){
+          if (w.start<=.01) gsap.set(hookLines,{opacity:1,y:0});
+          else tl.fromTo(hookLines,{opacity:0,y:rise},{opacity:1,y:0,duration:.5,stagger:.08,ease:'power3.out'},w.start);
+          aStart = w.start + (peelStart-w.start)*.5;
+          tl.fromTo(hookLines,{opacity:1,y:0},{opacity:0,y:-S*.037,duration:.35,stagger:.04,ease:'power2.in',immediateRender:false},aStart-.35);
+        }
+        if (ansLines.length){
+          tl.fromTo(ansLines,{opacity:0,y:rise},{opacity:1,y:0,duration:.32,stagger:.06,ease:'expo.out'},aStart);
+          tl.fromTo($('answer'),{x:flip.x,y:flip.y,scale:flip.s},{x:0,y:0,scale:1,duration:.6,ease:'expo.inOut',immediateRender:false},peelStart);
+        }
+        gsap.set(ctaw,{scale:.94});
+        tl.fromTo(ctaw,{scale:.94},{scale:1,duration:.4,ease:'back.out(1.6)',immediateRender:false},peelStart+.3);
+        PEEL={start:peelStart,dur:.55}; ENDF={start:peelStart+.4,dur:.35};
+      }
+    };
+    cut.scenes.forEach(w=>{ if (SCENES[w.id]) SCENES[w.id](tl,w,w.lines); });
+    tl.progress(1).progress(0);
+
+    // ---------- page peel (whole frame) ----------
+    const u={x:-Math.SQRT1_2,y:Math.SQRT1_2};
+    const RECT=[[0,0],[W,0],[W,H],[0,H]];
+    const sd=(p,d)=>(p[0]-W)*u.x+p[1]*u.y-d;
+    function clipHalf(poly,d,sign){ const out=[]; for(let i=0;i<poly.length;i++){ const a=poly[i], b=poly[(i+1)%poly.length];
+      const sa=sd(a,d)*sign, sb=sd(b,d)*sign; if(sa>=0) out.push(a);
+      if((sa>=0)!==(sb>=0)){ const t=sa/(sa-sb); out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } } return out; }
+    const refl=(p,d)=>{ const s=sd(p,d); return [p[0]-2*s*u.x,p[1]-2*s*u.y]; };
+    const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const ease=gsap.parseEase('power2.inOut'), bo=gsap.parseEase('back.out(1.5)');
+    const Dmax=(W+H)/Math.SQRT2*1.01;
+    function drawPeel(t){
+      if(!PEEL){ return; }
+      const p=Math.min(1,Math.max(0,(t-PEEL.start)/PEEL.dur));
+      if(p<=0){ plate.style.clipPath='none'; plate.style.visibility='visible'; peelSvg.innerHTML=''; return; }
+      if(p>=1){ plate.style.visibility='hidden'; peelSvg.innerHTML=''; return; }
+      const d=ease(p)*Dmax;
+      const page=clipHalf(RECT,d,1), gone=clipHalf(RECT,d,-1), flap=gone.map(q=>refl(q,d));
+      plate.style.visibility='visible';
+      plate.style.clipPath= page.length>2 ? 'polygon('+page.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')+')' : 'polygon(0 0,0 0,0 0)';
+      const P=[W+u.x*d,u.y*d], T=[W+2*d*u.x,2*d*u.y], Q=[P[0]-u.x*S*.2,P[1]-u.y*S*.2];
+      const off=S*.012+S*.02*p, sh=flap.map(q=>[q[0]+u.x*off,q[1]+u.y*off]);
+      const crease=gone.filter(q=>Math.abs(sd(q,d))<.5);
+      peelSvg.innerHTML=`<defs>
+        <linearGradient id="pgF" gradientUnits="userSpaceOnUse" x1="${P[0]}" y1="${P[1]}" x2="${T[0]}" y2="${T[1]}">
+          <stop offset="0" stop-color="#9cc42a"/><stop offset=".05" stop-color="#bfe733"/><stop offset=".14" stop-color="#e2ff7a"/><stop offset=".3" stop-color="#d0f541"/><stop offset=".55" stop-color="#C8F135"/><stop offset=".8" stop-color="#bde532"/><stop offset="1" stop-color="#b0d82e"/></linearGradient>
+        <linearGradient id="pgS" gradientUnits="userSpaceOnUse" x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}">
+          <stop offset="0" stop-color="#010403" stop-opacity=".6"/><stop offset=".2" stop-color="#010403" stop-opacity=".42"/><stop offset=".45" stop-color="#010403" stop-opacity=".22"/><stop offset=".7" stop-color="#010403" stop-opacity=".08"/><stop offset="1" stop-color="#010403" stop-opacity="0"/></linearGradient>
+        <filter id="pgB" filterUnits="userSpaceOnUse" x="${-W}" y="${-H}" width="${3*W}" height="${3*H}"><feGaussianBlur stdDeviation="${(S*.024).toFixed(1)}"/></filter>
+      </defs>
+      ${gone.length>2?`<polygon points="${pts(gone)}" fill="url(#pgS)"/>`:''}
+      ${flap.length>2?`<polygon points="${pts(sh)}" fill="#010403" opacity=".55" filter="url(#pgB)"/><polygon points="${pts(flap)}" fill="url(#pgF)"/>`:''}
+      ${crease.length===2?`<line x1="${crease[0][0]}" y1="${crease[0][1]}" x2="${crease[1][0]}" y2="${crease[1][1]}" stroke="#eaff9a" stroke-opacity=".6" stroke-width="2"/>`:''}`;
+    }
+    // ---------- end card's own corner fold ----------
+    function drawEndFold(t){
+      if(!ENDF){ foldSvg.innerHTML=''; return; }
+      const p=Math.min(1,Math.max(0,(t-ENDF.start)/ENDF.dur));
+      if(p<=0){ foldSvg.innerHTML=''; return; }
+      const g=fF*bo(p), r=g*.36, f=fF;
+      foldSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+      foldSvg.innerHTML=`<defs>
+        <linearGradient id="efL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C8F135"/><stop offset=".55" stop-color="#bfe830"/><stop offset="1" stop-color="#a9d12a"/></linearGradient>
+        <filter id="efS" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${(f*.12).toFixed(1)}"/></filter></defs>
+        <polygon points="${W-g},0 ${W},0 ${W},${g}" fill="#040a07"/>
+        <path d="M${W-g} 0 L${W} ${g} L${W-g+r} ${g} A${r} ${r} 0 0 1 ${W-g} ${g-r} Z" transform="translate(${-g*.06},${g*.1})" fill="#020604" opacity=".75" filter="url(#efS)"/>
+        <path d="M${W-g} 0 L${W} ${g} L${W-g+r} ${g} A${r} ${r} 0 0 1 ${W-g} ${g-r} Z" fill="url(#efL)"/>
+        <path d="M${W-g} 0 L${W} ${g}" stroke="#e6ff8a" stroke-opacity=".55" stroke-width="2" fill="none"/>`;
+    }
+
+    window.renderFrame = function(t){
+      tl.time(t);
+      drawPeel(t); drawEndFold(t);
+      // video time = film time: one continuous 12 s shot, no slow-down, hold or restart
+      const dur = (isFinite(video.duration) && video.duration>0) ? video.duration : 12;
+      const vt = Math.min(Math.max(0,t), dur - 1/60);
+      return F.syncVideo ? F.syncVideo(video, vt, 0) : undefined;
+    };
+    window.renderFrame(0);
+  });
+})();
+</script>
+<script>(function controllerV2() {
+  const F = window.FORMA, isStatic = F.stage === 'preview' || F.kind === 'poster';
+  if (isStatic) {
+    const send = () => {
+      try {
+        parent.postMessage({type:'forma:time', t:0, duration:0, playing:false, timeline:false, static:true, format:F.format, lang:F.lang, scene:F.scene}, '*');
+      } catch {}
+    };
+    const draw = () => { try { window.renderFrame?.(0); } catch (e) { console.error(e); } send(); };
+    addEventListener('message', e => {
+      if (e.source !== parent || !e.data) return;
+      if (e.data.type === 'forma:hello') send();
+    });
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+    Promise.all([loaded, document.fonts.ready])
+      .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+      .catch(e => console.error(e))
+      .then(() => { F.playing = false; draw(); });
+    return;
+  }
+
+  const D = F.length, params = new URLSearchParams(location.search);
+  let t = Math.max(0, Math.min(D, Number(params.get('t')) || 0)), playing = !params.has('paused'), last = null, started = false;
+  const send = () => {
+    try {
+      parent.postMessage({type:'forma:time', t, duration:D, playing, timeline:typeof window.renderFrame === 'function', format:F.format, lang:F.lang, length:D}, '*');
+    } catch {}
+  };
+  const draw = () => { try { window.renderFrame?.(t); } catch (e) { console.error(e); } send(); };
+  function tick(now) {
+    if (!playing) return;
+    if (last !== null) t = Math.min(D, t + (now - last) / 1000);
+    last = now;
+    draw();
+    if (t >= D) { playing = F.playing = false; send(); return; }
+    requestAnimationFrame(tick);
+  }
+  function play() { if (!started) return; if (t >= D) t = 0; playing = F.playing = true; last = null; requestAnimationFrame(tick); }
+  function pause() { playing = F.playing = false; draw(); }
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data) return;
+    const m = e.data;
+    if (m.type === 'forma:play') play();
+    if (m.type === 'forma:pause') pause();
+    if (m.type === 'forma:seek') { t = Math.max(0, Math.min(D, Number(m.t) || 0)); if (!playing) draw(); }
+    if (m.type === 'forma:hello') send();
+  });
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, {once:true}));
+  Promise.all([loaded, document.fonts.ready])
+    .then(async () => { for (const fn of F._setups) await fn(); await F._screensReady?.(); })
+    .catch(e => console.error(e))
+    .then(() => { started = true; F.playing = playing; draw(); if (playing) play(); });
+})()</script></body>
+</html>
