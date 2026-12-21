@@ -14,8 +14,9 @@ Shared code: `assets/app.css`, `assets/app.js`. Media: `media/`.
 ## Where to change things
 Everything lives in `assets/app.js`:
 - `PAGES` — texts and block order for `main`, `agencies`, `brands`.
-- `PLANS`, `CONCEPTS` — plans and prices.
-- `KCFG` — KITE demo: layouts, hooks in 5 languages, scenes, formats.
+- `PLANS`, `CONCEPTS`, `CAMPAIGNS`, `OPT` — plans (campaigns and concepts a month), prices and calculator options.
+- Live demo: `assets/tilvo/` — `tilvo-demo.js` (web component `<tilvo-demo>`), `films/` (text layers per concept, hook and CTA), `p/` (video plates per concept and format), `posters/`. Tilvo is an invented brand.
+- Onboarding video: `media/video/onboarding.mp4` + `onboarding-poster.jpg` (opens in the pop-up from the “1-minute walkthrough” tile).
 - `LOGOS`, `MEDIA_DEF` — client logos, reel and demo videos.
 - `FORM_ENDPOINT` — Formspree form that receives requests from all three landings.
 
